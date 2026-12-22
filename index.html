@@ -1,0 +1,3462 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>1 Yillik O'sish — Kundalik Dastur</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #283548;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #10b981;
+    --accent-dim: rgba(16, 185, 129, 0.16);
+    --blue: #3b82f6;
+    --blue-dim: rgba(59, 130, 246, 0.16);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245, 158, 11, 0.16);
+    --purple: #8b5cf6;
+    --purple-dim: rgba(139, 92, 246, 0.16);
+    --danger: #ef4444;
+    --radius: 16px;
+    --nav-h: 72px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    line-height: 1.45;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background: var(--bg);
+    position: relative;
+    padding-bottom: calc(var(--nav-h) + 24px);
+  }
+
+  /* Header */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 16px 18px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .header-title h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .header-title p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .streak-badge {
+    background: var(--amber-dim);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+  }
+
+  .icon-btn:active {
+    transform: scale(0.94);
+  }
+
+  /* Views */
+  .view {
+    display: none;
+    padding: 16px 18px;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .view.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hero progress card */
+  .progress-card {
+    background: linear-gradient(135deg, #1e293b 0%, #0f2922 100%);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .ring-wrap {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    flex-shrink: 0;
+  }
+
+  .ring-wrap svg {
+    width: 78px;
+    height: 78px;
+    transform: rotate(-90deg);
+  }
+
+  .ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.08);
+    stroke-width: 7;
+  }
+
+  .ring-fill {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 207.35;
+    stroke-dashoffset: 207.35;
+    transition: stroke-dashoffset 0.35s ease;
+  }
+
+  .ring-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .progress-meta h2 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .progress-meta p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .day-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill-stat {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text);
+  }
+
+  /* Filter tabs */
+  .filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #052e16;
+  }
+
+  /* Checklist items */
+  .habit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .habit-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    user-select: none;
+  }
+
+  .habit-item:active {
+    transform: scale(0.99);
+  }
+
+  .habit-item.done {
+    background: rgba(16, 185, 129, 0.08);
+    border-color: rgba(16, 185, 129, 0.32);
+  }
+
+  .check-box {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.15s;
+  }
+
+  .habit-item.done .check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #052e16;
+  }
+
+  .check-box svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: all 0.15s;
+  }
+
+  .habit-item.done .check-box svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .habit-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .habit-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    transition: color 0.15s;
+  }
+
+  .habit-item.done .habit-label {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .habit-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .cat-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-top: 6px;
+  }
+
+  .tag-eng { background: var(--blue-dim); color: #60a5fa; }
+  .tag-body { background: var(--accent-dim); color: #34d399; }
+  .tag-mind { background: var(--purple-dim); color: #a78bfa; }
+
+  .action-bar {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    flex: 1;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s, opacity 0.15s;
+  }
+
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #052e16;
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  /* Roadmap Cards */
+  .section-intro {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .phase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .phase-head {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .phase-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-dim);
+    padding: 3px 8px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+
+  .phase-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .phase-chevron {
+    color: var(--muted);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .phase-card.open .phase-chevron {
+    transform: rotate(180deg);
+  }
+
+  .phase-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .phase-card.open .phase-body {
+    display: block;
+  }
+
+  .phase-desc {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin: 12px 0;
+  }
+
+  .milestone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .milestone-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface-2);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .milestone-item.done {
+    opacity: 0.65;
+    text-decoration: line-through;
+  }
+
+  .ms-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #64748b;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .milestone-item.done .ms-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #052e16;
+  }
+
+  /* Schedule View */
+  .schedule-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sch-time {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #60a5fa;
+    margin-bottom: 3px;
+  }
+
+  .sch-task {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .sch-dur {
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .rules-box {
+    background: linear-gradient(135deg, #1e293b 0%, #241f36 100%);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-top: 16px;
+  }
+
+  .rules-box h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #c4b5fd;
+  }
+
+  .rule-item {
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+    padding-left: 14px;
+    position: relative;
+  }
+  .rule-item:last-child { margin-bottom: 0; }
+  .rule-item::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--purple);
+    position: absolute;
+    left: 0;
+    top: 7px;
+  }
+
+  /* Timer View */
+  .timer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 18px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .timer-mode {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+
+  .timer-display {
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 20px;
+  }
+
+  .timer-presets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .preset-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .preset-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    color: #6ee7b7;
+  }
+
+  .timer-controls {
+    display: flex;
+    gap: 10px;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    height: var(--nav-h);
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    z-index: 30;
+    padding: 6px 4px 10px;
+  }
+
+  /* Daily mission banner */
+  .mission-card {
+    background: linear-gradient(135deg, #172554 0%, #1e293b 100%);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mission-info { flex: 1; min-width: 0; }
+  .mission-kicker {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #60a5fa;
+    margin-bottom: 3px;
+  }
+  .mission-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+  .mission-go {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Words tab */
+  .day-pills {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .day-pills::-webkit-scrollbar { display: none; }
+  .day-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .day-pill.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+
+  .speaking-box {
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 14px;
+  }
+  .speaking-box h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #93c5fd;
+    margin-bottom: 5px;
+  }
+  .speaking-box p {
+    font-size: 13px;
+    color: #e2e8f0;
+  }
+  .speaking-box .sp-meta {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .word-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .mode-switch {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .word-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .word-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .word-card.learned {
+    background: rgba(16, 185, 129, 0.08);
+    border-color: rgba(16, 185, 129, 0.32);
+  }
+  .word-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .word-en {
+    font-size: 16px;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+  .word-pron {
+    font-size: 12px;
+    color: #93c5fd;
+    margin-top: 2px;
+  }
+  .word-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #052e16;
+  }
+  .word-uz {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #34d399;
+    margin-top: 8px;
+  }
+  .word-ex {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: rgba(15, 23, 42, 0.55);
+  }
+  .word-ex span {
+    display: block;
+    color: var(--muted);
+    font-size: 11.5px;
+    margin-top: 3px;
+  }
+
+  /* Flashcard mode */
+  .flashcard {
+    background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 20px;
+    padding: 28px 18px;
+    text-align: center;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+  .fc-hint {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+  .fc-main {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .fc-sub {
+    font-size: 13.5px;
+    color: #cbd5e1;
+    max-width: 340px;
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: color 0.15s, background 0.15s;
+  }
+
+  .nav-btn.active {
+    color: var(--accent);
+  }
+
+  .nav-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+
+  .month-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+  .month-meta-pill {
+    background: rgba(15, 23, 42, 0.55);
+    border-radius: 8px;
+    padding: 6px 9px;
+  }
+  .month-meta-pill strong {
+    color: #93c5fd;
+  }
+  .year-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .month-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .month-tile.current {
+    border-color: var(--blue);
+    background: var(--blue-dim);
+  }
+  .month-tile.complete {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .mt-num {
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .mt-lvl {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+  .mt-cnt {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+
+  .seg-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .seg-btn.active {
+    background: var(--purple);
+    color: #fff;
+  }
+  .mind-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .mind-head {
+    padding: 13px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .mind-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #c4b5fd;
+    background: var(--purple-dim);
+    padding: 2px 7px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-bottom: 3px;
+  }
+  .mind-title {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .mind-cnt {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .mind-body {
+    display: none;
+    padding: 0 14px 14px;
+    border-top: 1px solid var(--border);
+  }
+  .mind-card.open .mind-body { display: block; }
+  .mind-book {
+    font-size: 12.5px;
+    color: #a78bfa;
+    margin: 10px 0 4px;
+    font-weight: 600;
+  }
+  .mind-focus {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+  }
+  .mind-task {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--surface-2);
+    padding: 9px 11px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    margin-bottom: 7px;
+    cursor: pointer;
+  }
+  .mind-task:last-child { margin-bottom: 0; }
+  .mind-task.done {
+    opacity: 0.65;
+    text-decoration: line-through;
+  }
+  .mind-progress-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Modal & Toast */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-sheet {
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface);
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+    padding: 20px 20px 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .modal-sheet h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+
+  .modal-sheet p, .modal-sheet li {
+    font-size: 13.5px;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+  }
+
+  .modal-sheet ol {
+    padding-left: 18px;
+    margin-bottom: 16px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: calc(var(--nav-h) + 14px);
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #10b981;
+    color: #052e16;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 40;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="header">
+    <div class="header-title">
+      <h1>1 Yillik O'sish</h1>
+      <p id="headerSubtitle">1-kun / 365 · Ingliz tili va intizom</p>
+    </div>
+    <div class="header-actions">
+      <div class="streak-badge" id="streakBadge">🔥 0 kun</div>
+      <button class="icon-btn" id="installInfoBtn" title="Telefonga o'rnatish" aria-label="Telefonga o'rnatish">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: BUGUN -->
+  <section class="view active" id="view-today">
+    <div class="progress-card">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 80 80">
+          <circle class="ring-bg" cx="40" cy="40" r="33"/>
+          <circle class="ring-fill" id="progressRing" cx="40" cy="40" r="33"/>
+        </svg>
+        <div class="ring-text" id="progressPct">0%</div>
+      </div>
+      <div class="progress-meta">
+        <h2 id="progressTitle">Bugungi maqsad</h2>
+        <p id="progressDesc">0 / 10 ta odat bajarildi. Kichik qadamdan boshlang.</p>
+        <div class="day-row">
+          <span class="pill-stat" id="dayStat">1-kun</span>
+          <span class="pill-stat">80% = a'lo natija</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mission-card">
+      <div class="mission-info">
+        <div class="mission-kicker" id="todayMissionKicker">1-kun aniq vazifa</div>
+        <div class="mission-text" id="todayMissionText">10 ta ibora yodlang va o'zingizni tanishtiring</div>
+      </div>
+      <button class="mission-go" id="goWordsBtn">Ochish →</button>
+    </div>
+
+    <div class="filters" id="filterBar">
+      <button class="filter-btn active" data-filter="all">Hammasi (10)</button>
+      <button class="filter-btn" data-filter="eng">Ingliz tili (4)</button>
+      <button class="filter-btn" data-filter="body">Tana (3)</button>
+      <button class="filter-btn" data-filter="mind">Ong va intizom (3)</button>
+    </div>
+
+    <div class="habit-list" id="habitList"></div>
+
+    <div class="action-bar">
+      <button class="btn btn-primary" id="completeDayBtn">Kunni yakunlash (+1)</button>
+      <button class="btn btn-secondary" id="resetTodayBtn">Tozalash</button>
+    </div>
+  </section>
+
+  <!-- VIEW 1.5: SO'ZLAR VA VAZIFA -->
+  <section class="view" id="view-words">
+    <div class="day-pills" id="wordDayPills"></div>
+
+    <div class="speaking-box">
+      <h3 id="wpMissionTitle">1-kun amaliy vazifa</h3>
+      <p id="wpMissionDesc"></p>
+      <div class="month-meta-grid">
+        <div class="month-meta-pill"><strong>Grammatika:</strong> <span id="wpGrammar"></span></div>
+        <div class="month-meta-pill"><strong>Intizom / sog'liq:</strong> <span id="wpDiscipline"></span></div>
+      </div>
+    </div>
+
+    <div class="word-stats">
+      <span id="wordProgressText">0 / 10 ta ibora yodlandi</span>
+      <button class="mode-switch" id="toggleFlashModeBtn">Flashcard rejimi</button>
+    </div>
+
+    <div id="wordListWrap">
+      <div class="word-list" id="wordList"></div>
+    </div>
+
+    <div id="flashcardWrap" style="display:none;">
+      <div class="flashcard" id="flashcard">
+        <div class="fc-hint" id="fcHint">Inglizcha · bosib tarjimasini ko'ring</div>
+        <div class="fc-main" id="fcMain"></div>
+        <div class="fc-sub" id="fcSub"></div>
+      </div>
+      <div class="action-bar" style="margin-top:8px;">
+        <button class="btn btn-secondary" id="fcPrevBtn">← Oldingi</button>
+        <button class="btn btn-primary" id="fcSpeakBtn">🔊 Eshitish</button>
+        <button class="btn btn-secondary" id="fcNextBtn">Keyingi →</button>
+      </div>
+      <div class="action-bar" style="margin-top:8px;">
+        <button class="btn btn-primary" id="fcMarkBtn">Yodladim deb belgilash</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: XARITA -->
+  <section class="view" id="view-roadmap">
+    <p class="section-intro">1 yil davomida A2 dan C1 darajaga chiqish va hayotingizni tizimlashtirish uchun 4 bosqichli xarita. Har bir yutuqni belgilab boring.</p>
+    <div class="year-grid" id="yearGrid"></div>
+    <div id="roadmapList"></div>
+  </section>
+
+  <!-- VIEW 3: JADVAL VA ONG/INTIZOM -->
+  <section class="view" id="view-schedule">
+    <div class="seg-switch" id="intizomSwitch">
+      <button class="seg-btn active" data-sub="mindset">12 oylik ong &amp; intizom</button>
+      <button class="seg-btn" data-sub="daily">Kunlik jadval</button>
+    </div>
+
+    <div id="mindsetPanel">
+      <div class="mind-progress-bar">
+        <span>Yillik ong va intizom vazifalari</span>
+        <strong id="mindTotalStat">0 / 36</strong>
+      </div>
+      <div id="mindsetYearList"></div>
+    </div>
+
+    <div id="dailyPanel" style="display:none;">
+      <p class="section-intro">O'qish yoki ishingizdan tashqari kuniga atigi 2,5–3 soat ajratib barqaror natijaga erishish jadvali.</p>
+      <div id="scheduleList"></div>
+
+    <div class="rules-box">
+      <h3>Tizim buzilmasligi uchun 3 qoida</h3>
+      <div class="rule-item"><strong>Mukammallik emas, davomiylik:</strong> kuniga 100% bajara olmasangiz ham, kamida 20 daqiqa eshitish va 10 ta mashq bilan zanjirni uzmang.</div>
+      <div class="rule-item"><strong>Haftada 1 kun yengillik:</strong> yakshanbani dam olish, haftani tahlil qilish va keyingi haftaga reja tuzishga ajrating.</div>
+      <div class="rule-item"><strong>Xato qilishdan qo'rqmang:</strong> grammatikani to'liq bilishni kutmasdan, birinchi oydanoq gapirishni boshlang.</div>
+    </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: TAYMER -->
+  <section class="view" id="view-timer">
+    <div class="timer-card">
+      <div class="timer-mode" id="timerLabel">Shadowing va ovoz chiqarib o'qish</div>
+      <div class="timer-display" id="timerDisplay">15:00</div>
+      <div class="timer-presets" id="presetBar">
+        <button class="preset-btn active" data-min="15" data-label="Shadowing va ovoz chiqarib o'qish">15 daq · Shadowing</button>
+        <button class="preset-btn" data-min="20" data-label="Ingliz tilida gapirish mashqi">20 daq · Gapirish</button>
+        <button class="preset-btn" data-min="30" data-label="Podkast yoki video tinglash">30 daq · Tinglash</button>
+        <button class="preset-btn" data-min="45" data-label="Kasbiy ko'nikma rivojlantirish">45 daq · Ko'nikma</button>
+      </div>
+      <div class="timer-controls">
+        <button class="btn btn-primary" id="timerToggleBtn">Boshlash</button>
+        <button class="btn btn-secondary" id="timerResetBtn">Qayta</button>
+      </div>
+    </div>
+    <p class="section-intro">Taymer tugaganda yumshoq ovozli signal chalinadi. Inglizcha shadowing va gapirish mashqlari uchun vaqtni shu yerda o'lchashingiz mumkin.</p>
+  </section>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="today">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Bugun</span>
+    </button>
+    <button class="nav-btn" data-tab="words">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>So'zlar</span>
+    </button>
+    <button class="nav-btn" data-tab="roadmap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+      <span>Xarita</span>
+    </button>
+    <button class="nav-btn" data-tab="schedule">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Intizom</span>
+    </button>
+    <button class="nav-btn" data-tab="timer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+      <span>Taymer</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Install Info Modal -->
+<div class="modal-backdrop" id="installModal">
+  <div class="modal-sheet">
+    <h3>Telefonda ilova sifatida ishlatish</h3>
+    <p>Ushbu dastur internetsiz ham ishlaydi va barcha natijalaringiz telefoningizda saqlanadi. Uni Android ekraniga ilova kabi qo'shish uchun:</p>
+    <ol>
+      <li>Ushbu HTML faylni telefoningizga yuklab oling va Chrome brauzerida oching.</li>
+      <li>Yuqori o'ng burchakdagi uch nuqta (⋮) tugmasini bosing.</li>
+      <li><strong>"Bosh ekranga qo'shish"</strong> (Add to Home screen) bandini tanlang.</li>
+      <li>Tayyor — ikonka telefoningiz ekranida oddiy ilova kabi paydo bo'ladi.</li>
+    </ol>
+    <button class="btn btn-primary" id="closeModalBtn" style="width:100%;">Tushunarli</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saqlandi</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'yillik_osish_v1';
+
+  const HABITS = [
+    { id: 'eng-1', cat: 'eng', catLabel: 'Ingliz tili', label: "15–20 daqiqa inglizcha shadowing va ovoz chiqarib o'qish", sub: "Talaffuz va gapirish tezligini oshiradi" },
+    { id: 'eng-2', cat: 'eng', catLabel: 'Ingliz tili', label: "Kamida 30 daqiqa inglizcha podkast yoki video tinglash", sub: "Tushunish va quloqni o'rgatish uchun" },
+    { id: 'eng-3', cat: 'eng', catLabel: 'Ingliz tili', label: "Yangi 15–20 ta so'zni gap ichida yodlash (flashcard)", sub: "Yolg'iz so'z emas, ibora sifatida" },
+    { id: 'eng-4', cat: 'eng', catLabel: 'Ingliz tili', label: "15–20 daqiqa inglizcha gapirish yoki ovozli xabar yozish", sub: "Kun qanday o'tganini inglizcha aytib bering" },
+    { id: 'body-1', cat: 'body', catLabel: "Tana va sog'liq", label: "30–40 daqiqa jismoniy mashq, turnik/brus yoki tez yurish", sub: "Energiya va chidamlilik uchun" },
+    { id: 'body-2', cat: 'body', catLabel: "Tana va sog'liq", label: "7–8 soat sifatli uyqu va yetarli suv ichish", sub: "Miya tiklanishi uchun asos" },
+    { id: 'body-3', cat: 'body', catLabel: "Tana va sog'liq", label: "Shakar va zararli tez ovqatlarni kamaytirish", sub: "Diqqat va sog'liqni barqaror ushlaydi" },
+    { id: 'mind-1', cat: 'mind', catLabel: 'Ong va intizom', label: "Kasbiy o'sish yoki yangi ko'nikma uchun 45 daqiqa", sub: "Daromad va malaka poydevori" },
+    { id: 'mind-2', cat: 'mind', catLabel: 'Ong va intizom', label: "Kamida 15–20 bet foydali kitob o'qish", sub: "Fikrlash va lug'at boyligi" },
+    { id: 'mind-3', cat: 'mind', catLabel: 'Ong va intizom', label: "Ertangi kunning 3 ta eng muhim vazifasini yozish", sub: "Telefonsiz uxlashdan 1 soat oldin" }
+  ];
+
+  const ROADMAP = [
+    {
+      id: 'q1', badge: '1–3 oylar · A2', title: 'Poydevor va intizom',
+      desc: "Tizimni odatga aylantirish, asosiy zamonlarni o'zlashtirish va uyqu/mashq tartibini yo'lga qo'yish.",
+      milestones: [
+        { id: 'm1', text: "Kuniga 30 ta eng kerakli so'z va iborani o'rganish" },
+        { id: 'm2', text: "Present, Past va Future zamonlarini mustahkamlash" },
+        { id: 'm3', text: "Haftasiga 3–4 marta jismoniy mashq odatini shakllantirish" }
+      ]
+    },
+    {
+      id: 'q2', badge: '4–6 oylar · B1', title: "Gapirish va tushunishni ochish",
+      desc: "Telefon va kontentni ingliz tiliga o'tkazish, shadowing va real suhbatlarni boshlash.",
+      milestones: [
+        { id: 'm4', text: "YouTube, podkast va telefon menyusini ingliz tiliga o'tkazish" },
+        { id: 'm5', text: "Haftasiga 3 marta real suhbatdosh yoki AI bilan gaplashish" },
+        { id: 'm6', text: "Bitta daromadli ko'nikma bo'yicha asosiy kursni tugatish" }
+      ]
+    },
+    {
+      id: 'q3', badge: '7–9 oylar · B2', title: "Fikrlash va chuqurlashish",
+      desc: "O'zbekchaga tarjima qilmasdan tushunish, kitob o'qish va murakkab mavzularda fikr bildirish.",
+      milestones: [
+        { id: 'm7', text: "Birinchi ingliz tilidagi kitobni to'liq o'qib tugatish" },
+        { id: 'm8', text: "Har kuni 10 daqiqa kundalikni ingliz tilida yozish" },
+        { id: 'm9', text: "Kuch mashqlari yoki yugurish natijalarini oshirish" }
+      ]
+    },
+    {
+      id: 'q4', badge: '10–12 oylar · B2+ / C1', title: 'Erkinlik va natija',
+      desc: "Taqdimot, intervyu va professional yozishmalarni erkin olib borish, ko'nikmani daromadga aylantirish.",
+      milestones: [
+        { id: 'm10', text: "Ingliz tilida 5 daqiqalik taqdimot yoki intervyu mashqi" },
+        { id: 'm11', text: "O'rgangan ko'nikmangiz bo'yicha real loyiha qilish" },
+        { id: 'm12', text: "B2+/C1 sinov testini topshirib natijani tasdiqlash" }
+      ]
+    }
+  ];
+
+  const MINDSET_YEAR = [
+  {
+    "month": 1,
+    "title": "Uyqu, tartib va dopamin nazorati",
+    "book": "«Atom odatlar» — Jeyms Klir",
+    "focus": "Chalg'ituvchi narsalarni kamaytirish va ertalabki tizimni yo'lga qo'yish.",
+    "tasks": [
+      {
+        "id": "md1-1",
+        "text": "Har kuni bir xil vaqtda uxlash va uyg'onish (7–8 soat uyqu)"
+      },
+      {
+        "id": "md1-2",
+        "text": "Uyg'ongandan keyin dastlabki 30 daqiqa telefonga tegmaslik"
+      },
+      {
+        "id": "md1-3",
+        "text": "Ijtimoiy tarmoqlarga kunlik cheklov qo'yish (maksimum 45 daqiqa)"
+      }
+    ]
+  },
+  {
+    "month": 2,
+    "title": "Odatlar arxitekturasi va 1% qoidasi",
+    "book": "«Yig'indi effekt» — Darren Xardi",
+    "focus": "Kichik kunlik harakatlarni avtomatlashtirish va zanjirni uzmaslik.",
+    "tasks": [
+      {
+        "id": "md2-1",
+        "text": "Har kecha ertangi kunning 3 ta eng muhim vazifasini qog'ozga yozish"
+      },
+      {
+        "id": "md2-2",
+        "text": "Kitob o'qish va dars qilish uchun doimiy toza joy tayyorlash"
+      },
+      {
+        "id": "md2-3",
+        "text": "Biror odatni ketma-ket 2 kun o'tkazib yubormaslik qoidasiga amal qilish"
+      }
+    ]
+  },
+  {
+    "month": 3,
+    "title": "Chuqur diqqat va chalg'imasdan ishlash",
+    "book": "«Chuqur ish» — Kel Nyuport",
+    "focus": "Diqqatni bir joyga jamlash va vaqtni behuda sarflamaslik.",
+    "tasks": [
+      {
+        "id": "md3-1",
+        "text": "Kuniga kamida 1 marta 45 daqiqa bildirishnomalarsiz chuqur ishlash"
+      },
+      {
+        "id": "md3-2",
+        "text": "Telefondagi keraksiz ilovalarni o'chirish yoki yashirish"
+      },
+      {
+        "id": "md3-3",
+        "text": "Har yakshanba 20 daqiqa haftalik tahlil va xatolar ro'yxatini tuzish"
+      }
+    ]
+  },
+  {
+    "month": 4,
+    "title": "Xarakter va qulaylik zonasidan chiqish",
+    "book": "«Meni sindira olmaysan» — Devid Goggins",
+    "focus": "Qo'rquv, dangasalik va bahonalarni yengish.",
+    "tasks": [
+      {
+        "id": "md4-1",
+        "text": "Haftasiga 1 marta o'zingizga qiyin yoki noqulay foydali ishni bajarish"
+      },
+      {
+        "id": "md4-2",
+        "text": "Noqulay ob-havo yoki charchoqda ham asosiy mashqni qisqartirib bajarish"
+      },
+      {
+        "id": "md4-3",
+        "text": "Har kuni «bugun nimani kechiktirmoqchi edim?» deb so'rab darhol qilish"
+      }
+    ]
+  },
+  {
+    "month": 5,
+    "title": "Vaqtni boshqarish va ustuvorlik",
+    "book": "«Essensializm» — Greg MakKeon",
+    "focus": "Kamroq, lekin eng muhim ishlarni sifatli bajarish.",
+    "tasks": [
+      {
+        "id": "md5-1",
+        "text": "Vaqtingizni yeydigan 3 ta keraksiz odatga ochiqchasiga «yo'q» deyish"
+      },
+      {
+        "id": "md5-2",
+        "text": "Eng og'ir va muhim vazifani ertalab birinchi bo'lib tugatish"
+      },
+      {
+        "id": "md5-3",
+        "text": "Bitta kasbiy ko'nikma uchun har kuni qat'iy 45 daqiqa blok ajratish"
+      }
+    ]
+  },
+  {
+    "month": 6,
+    "title": "Hissiyotlar nazorati va xotirjamlik",
+    "book": "«To'siq — bu yo'l» — Rayan Xolidey",
+    "focus": "Stress, g'azab va shoshqaloqlikni boshqarish.",
+    "tasks": [
+      {
+        "id": "md6-1",
+        "text": "Jahlingiz chiqqanda yoki stressda javob berishdan oldin 10 soniya kutish"
+      },
+      {
+        "id": "md6-2",
+        "text": "Nazoratingizdan tashqaridagi narsalarga asabiylashmaslikni mashq qilish"
+      },
+      {
+        "id": "md6-3",
+        "text": "Yarim yillik sarhisob: 6 oy ichida erishgan 10 ta yutuqingizni yozing"
+      }
+    ]
+  },
+  {
+    "month": 7,
+    "title": "Tanqidiy fikrlash va ong ravshanligi",
+    "book": "«Sekin va tez fikrlash» — Daniel Kaneman",
+    "focus": "Shoshilinch qaror o'rniga fakt va mantiq bilan fikrlash.",
+    "tasks": [
+      {
+        "id": "md7-1",
+        "text": "Muhim qarordan oldin «yaxshi / yomon tomonlari» jadvalini yozish"
+      },
+      {
+        "id": "md7-2",
+        "text": "Har kuni 10 daqiqa fikrlaringizni kundalikka yozib tozalash"
+      },
+      {
+        "id": "md7-3",
+        "text": "Ma'lumotni boshqalarga tarqatishdan oldin kamida 1 marta tekshirish"
+      }
+    ]
+  },
+  {
+    "month": 8,
+    "title": "Moliyaviy savodxonlik va intizom",
+    "book": "«Pul psixologiyasi» — Morgan Xauzel",
+    "focus": "Xarajatlarni nazorat qilish va uzoq muddatli qarash.",
+    "tasks": [
+      {
+        "id": "md8-1",
+        "text": "Oy davomida har bir kirim va chiqimni yozib borish"
+      },
+      {
+        "id": "md8-2",
+        "text": "Keraksiz xarid oldidan 48 soat kutish qoidasini qo'llash"
+      },
+      {
+        "id": "md8-3",
+        "text": "Daromadning kamida 10–15% qismini alohida zaxiraga olib qo'yish"
+      }
+    ]
+  },
+  {
+    "month": 9,
+    "title": "Muloqot, hurmat va atrof-muhit",
+    "book": "«Do'st orttirish va ta'sir o'tkazish» — Deyl Karnegi",
+    "focus": "Odamlar bilan to'g'ri munosabat qurish va tinglay olish.",
+    "tasks": [
+      {
+        "id": "md9-1",
+        "text": "Suhbatda gapni bo'lmasdan oxirigacha tinglashni mashq qilish"
+      },
+      {
+        "id": "md9-2",
+        "text": "O'zingizni o'sishga undaydigan kamida 2 ta faol odam bilan aloqa qilish"
+      },
+      {
+        "id": "md9-3",
+        "text": "Nolish, g'iybat va salbiy muhokamalardan butunlay tiyilish"
+      }
+    ]
+  },
+  {
+    "month": 10,
+    "title": "O'ziga ishonch va nutq madaniyati",
+    "book": "«7 ko'nikma» — Stiven Kovi",
+    "focus": "So'zida turish, mas'uliyat olish va o'zini aniq ifodalash.",
+    "tasks": [
+      {
+        "id": "md10-1",
+        "text": "O'zingizga va boshqalarga bergan barcha kichik va'dalarni bajarish"
+      },
+      {
+        "id": "md10-2",
+        "text": "Fikringizni qisqa, aniq va dalillar bilan aytishni mashq qilish"
+      },
+      {
+        "id": "md10-3",
+        "text": "Boshqalarni ayblash o'rniga «men nima qila olaman?» deb so'rash"
+      }
+    ]
+  },
+  {
+    "month": 11,
+    "title": "Strategik fikrlash va natija",
+    "book": "«Noldan birga» — Piter Til",
+    "focus": "O'rgangan bilimni real natija, loyiha yoki daromadga aylantirish.",
+    "tasks": [
+      {
+        "id": "md11-1",
+        "text": "Kasbiy ko'nikmangizni ko'rsatadigan 1 ta real ish/loyihani tugatish"
+      },
+      {
+        "id": "md11-2",
+        "text": "Kelajakdagi 3 yillik maqsadingiz va unga olib boradigan 5 qadamni yozish"
+      },
+      {
+        "id": "md11-3",
+        "text": "Ishonchli ustoz yoki tajribali insondan xolis fikr-mulohaza so'rash"
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "title": "Barqaror yetuklik va yangi marra",
+    "book": "«Alkimyogar» — Paulo Koelyo (yoki o'z sohangiz bo'yicha 1 kitob)",
+    "focus": "Yilni munosib yakunlash va intizomni hayot tarziga aylantirish.",
+    "tasks": [
+      {
+        "id": "md12-1",
+        "text": "365 kunlik yutuqlar, o'qilgan kitoblar va natijalar hisobotini yozish"
+      },
+      {
+        "id": "md12-2",
+        "text": "Sizga yordam bergan insonlarga samimiy minnatdorchilik bildirish"
+      },
+      {
+        "id": "md12-3",
+        "text": "Ikkinchi yil uchun yangi va kattaroq 12 oylik reja tuzish"
+      }
+    ]
+  }
+];
+
+  const SCHEDULE = [
+    { time: "Ertalab (uyg'ongandan so'ng)", task: "Suv ichish, jismoniy mashq va dush", dur: "40 daq" },
+    { time: "Ertalab (kuch ko'p paytda)", task: "Ingliz tili: iboralar, grammatika va shadowing", dur: "45 daq" },
+    { time: "Kun davomida (yo'lda)", task: "Inglizcha podkast / audio tinglash", dur: "30 daq" },
+    { time: "Kechqurun", task: "Ingliz tilida gapirish yoki ovozli kundalik", dur: "30 daq" },
+    { time: "Kechqurun", task: "Kasbiy ko'nikma yoki kitob o'qish", dur: "45 daq" },
+    { time: "Uxlashdan 1 soat oldin", task: "Telefonsiz vaqt va ertangi reja", dur: "15 daq" }
+  ];
+
+  const YEAR_CURRICULUM = [
+  {
+    "month": 1,
+    "level": "A1",
+    "days": "1–30 kun",
+    "topic": "Tanishuv va kundalik hayot",
+    "grammar": "Present Simple (am/is/are, do/does) va asosiy olmoshlar",
+    "mission": "Har kuni oynaga qarab yoki telefonga ovoz yozib, 30–60 soniya o'zingiz, oilangiz va kundalik ishlaringiz haqida inglizcha gapiring.",
+    "discipline": "Uyqu vaqtini barqarorlashtirish va kuniga 10 daqiqa ertalabki badantarbiya.",
+    "words": [
+      {
+        "id": "m1-1",
+        "en": "Let me introduce myself",
+        "pron": "let mi introdyus mayself",
+        "uz": "O'zimni tanishtirishga ruxsat bering",
+        "ex": "Hi everyone, let me introduce myself.",
+        "exUz": "Salom hammaga, o'zimni tanishtiray."
+      },
+      {
+        "id": "m1-2",
+        "en": "I'm currently working on...",
+        "pron": "aym karrentli vörking on",
+        "uz": "Men hozir ... ustida ishlayapman",
+        "ex": "I'm currently working on my English.",
+        "exUz": "Men hozir ingliz tilim ustida ishlayapman."
+      },
+      {
+        "id": "m1-3",
+        "en": "My main goal is to...",
+        "pron": "may meyn goul iz tu",
+        "uz": "Mening asosiy maqsadim ...",
+        "ex": "My main goal is to speak fluently.",
+        "exUz": "Mening asosiy maqsadim ravon gapirish."
+      },
+      {
+        "id": "m1-4",
+        "en": "First thing in the morning",
+        "pron": "först ting in ze morning",
+        "uz": "Ertalab birinchi qiladigan ishim",
+        "ex": "First thing in the morning, I drink water.",
+        "exUz": "Ertalab birinchi bo'lib suv ichaman."
+      },
+      {
+        "id": "m1-5",
+        "en": "I usually wake up at...",
+        "pron": "ay yujuali veyk ap at",
+        "uz": "Men odatda ... da uyg'onaman",
+        "ex": "I usually wake up at six thirty.",
+        "exUz": "Men odatda olti yarimda uyg'onaman."
+      },
+      {
+        "id": "m1-6",
+        "en": "What do you do for a living?",
+        "pron": "vot du yu du for e living",
+        "uz": "Nima ish qilasiz?",
+        "ex": "What do you do for a living?",
+        "exUz": "Nima ish bilan shug'ullanasiz?"
+      },
+      {
+        "id": "m1-7",
+        "en": "In my free time",
+        "pron": "in may fri taym",
+        "uz": "Bo'sh vaqtimda",
+        "ex": "In my free time, I read and exercise.",
+        "exUz": "Bo'sh vaqtimda o'qiyman va mashq qilaman."
+      },
+      {
+        "id": "m1-8",
+        "en": "Step by step",
+        "pron": "step bay step",
+        "uz": "Bosqichma-bosqich",
+        "ex": "I'm improving step by step.",
+        "exUz": "Men bosqichma-bosqich o'syapman."
+      },
+      {
+        "id": "m1-9",
+        "en": "Stick to a routine",
+        "pron": "stik tu e rutin",
+        "uz": "Tartibga amal qilish",
+        "ex": "Try to stick to a morning routine.",
+        "exUz": "Ertalabki tartibga amal qilishga harakat qiling."
+      },
+      {
+        "id": "m1-10",
+        "en": "Every single day",
+        "pron": "evri singl dey",
+        "uz": "Har bitta kun",
+        "ex": "I practice every single day.",
+        "exUz": "Men har bitta kun mashq qilaman."
+      },
+      {
+        "id": "m1-11",
+        "en": "Make time for...",
+        "pron": "meyk taym for",
+        "uz": "... uchun vaqt ajratish",
+        "ex": "Make time for your health.",
+        "exUz": "Sog'lig'ingiz uchun vaqt ajrating."
+      },
+      {
+        "id": "m1-12",
+        "en": "Nice to meet you",
+        "pron": "nays tu mit yu",
+        "uz": "Tanishganimdan xursandman",
+        "ex": "It's nice to meet you today.",
+        "exUz": "Bugun tanishganimdan xursandman."
+      }
+    ]
+  },
+  {
+    "month": 2,
+    "level": "A2",
+    "days": "31–60 kun",
+    "topic": "O'tmish va kelajak rejalari",
+    "grammar": "Past Simple (was/were, did, -ed) va Future (going to / will)",
+    "mission": "Kechqurun bugungi kuningizda nima bo'lganini 5 ta gapda o'tgan zamonda, ertangi 3 ta rejangizni kelasi zamonda ayting.",
+    "discipline": "Haftasiga 3 marta 30 daqiqa tez yurish, yugurish yoki turnik/otjimaniya.",
+    "words": [
+      {
+        "id": "m2-1",
+        "en": "Yesterday I managed to...",
+        "pron": "yestirdey ay menijd tu",
+        "uz": "Kecha ... ga ulgurdim / epladim",
+        "ex": "Yesterday I managed to finish early.",
+        "exUz": "Kecha ertaroq tugatishga ulgurdim."
+      },
+      {
+        "id": "m2-2",
+        "en": "A few days ago",
+        "pron": "e fyu deyz egou",
+        "uz": "Bir necha kun oldin",
+        "ex": "I started this plan a few days ago.",
+        "exUz": "Bu rejani bir necha kun oldin boshladim."
+      },
+      {
+        "id": "m2-3",
+        "en": "I'm going to...",
+        "pron": "aym gouing tu",
+        "uz": "Men ... qilmoqchiman",
+        "ex": "I'm going to read twenty pages tonight.",
+        "exUz": "Bugun kechqurun yigirma bet o'qimoqchiman."
+      },
+      {
+        "id": "m2-4",
+        "en": "As soon as possible",
+        "pron": "az sun az posibl",
+        "uz": "Imkon qadar tezroq",
+        "ex": "I'll call you as soon as possible.",
+        "exUz": "Imkon qadar tezroq qo'ng'iroq qilaman."
+      },
+      {
+        "id": "m2-5",
+        "en": "In the near future",
+        "pron": "in ze nia fyucher",
+        "uz": "Yaqin kelajakda",
+        "ex": "In the near future, I want to travel.",
+        "exUz": "Yaqin kelajakda sayohat qilmoqchiman."
+      },
+      {
+        "id": "m2-6",
+        "en": "Change my mind",
+        "pron": "cheynj may maynd",
+        "uz": "Fikrimdan qaytish / o'zgartirish",
+        "ex": "Nothing can change my mind now.",
+        "exUz": "Hozir hech narsa fikrimni o'zgartira olmaydi."
+      },
+      {
+        "id": "m2-7",
+        "en": "Look forward to...",
+        "pron": "luk forvord tu",
+        "uz": "... ni intizorlik bilan kutish",
+        "ex": "I look forward to next month.",
+        "exUz": "Keyingi oyni intizorlik bilan kutyapman."
+      },
+      {
+        "id": "m2-8",
+        "en": "It turned out well",
+        "pron": "it törnd aut vel",
+        "uz": "Hammasi yaxshi chiqdi",
+        "ex": "The test was hard, but it turned out well.",
+        "exUz": "Test qiyin edi, lekin yaxshi chiqdi."
+      },
+      {
+        "id": "m2-9",
+        "en": "Last week I learned...",
+        "pron": "last vik ay lörnd",
+        "uz": "O'tgan hafta men ... o'rgandim",
+        "ex": "Last week I learned sixty phrases.",
+        "exUz": "O'tgan hafta 60 ta ibora o'rgandim."
+      },
+      {
+        "id": "m2-10",
+        "en": "Right now",
+        "pron": "rayt nau",
+        "uz": "Ayni damda / hoziroq",
+        "ex": "I'm practicing speaking right now.",
+        "exUz": "Ayni damda gapirishni mashq qilyapman."
+      },
+      {
+        "id": "m2-11",
+        "en": "Later today",
+        "pron": "leyter tudey",
+        "uz": "Bugun kechroq",
+        "ex": "I'll review these words later today.",
+        "exUz": "Bu so'zlarni bugun kechroq takrorlayman."
+      },
+      {
+        "id": "m2-12",
+        "en": "From now on",
+        "pron": "from nau on",
+        "uz": "Bundan buyon",
+        "ex": "From now on, I won't skip a day.",
+        "exUz": "Bundan buyon bir kun ham qoldirmayman."
+      }
+    ]
+  },
+  {
+    "month": 3,
+    "level": "A2+",
+    "days": "61–90 kun",
+    "topic": "Fikr bildirish va hissiyotlar",
+    "grammar": "Modal fe'llar (can, should, must, have to) va sifat darajalari",
+    "mission": "Sevimli kitob, film yoki odatlaringiz haqida 1 daqiqa davomida «chunki» (because) so'zidan foydalanib fikr bildiring.",
+    "discipline": "Shakar va gazli ichimliklarni maksimal kamaytirish, kuniga 2 litr suv.",
+    "words": [
+      {
+        "id": "m3-1",
+        "en": "To be honest",
+        "pron": "tu bi onist",
+        "uz": "Rostini aytsam",
+        "ex": "To be honest, it gets easier every week.",
+        "exUz": "Rostini aytsam, har hafta osonlashyapti."
+      },
+      {
+        "id": "m3-2",
+        "en": "In my opinion",
+        "pron": "in may opinyon",
+        "uz": "Mening fikrimcha",
+        "ex": "In my opinion, discipline beats motivation.",
+        "exUz": "Fikrimcha, intizom motivatsiyadan ustun."
+      },
+      {
+        "id": "m3-3",
+        "en": "I totally agree",
+        "pron": "ay toutali egri",
+        "uz": "To'liq qo'shilaman",
+        "ex": "I totally agree with that idea.",
+        "exUz": "Bu fikrga to'liq qo'shilaman."
+      },
+      {
+        "id": "m3-4",
+        "en": "It depends on...",
+        "pron": "it dipendz on",
+        "uz": "Bu ... ga bog'liq",
+        "ex": "Success depends on daily effort.",
+        "exUz": "Muvaffaqiyat kunlik harakatga bog'liq."
+      },
+      {
+        "id": "m3-5",
+        "en": "That makes sense",
+        "pron": "zet meyks sens",
+        "uz": "Bu mantiqli / tushunarli",
+        "ex": "Yeah, that makes total sense.",
+        "exUz": "Ha, bu juda mantiqli."
+      },
+      {
+        "id": "m3-6",
+        "en": "I'm proud of...",
+        "pron": "aym praud ov",
+        "uz": "Men ... bilan faxrlanaman",
+        "ex": "I'm proud of my progress.",
+        "exUz": "O'sishim bilan faxrlanaman."
+      },
+      {
+        "id": "m3-7",
+        "en": "I'm not sure about...",
+        "pron": "aym not shur ebaut",
+        "uz": "... borasida ishonchim komil emas",
+        "ex": "I'm not sure about that rule yet.",
+        "exUz": "Hali bu qoidaga uncha ishonchim komil emas."
+      },
+      {
+        "id": "m3-8",
+        "en": "On the other hand",
+        "pron": "on zi azer hend",
+        "uz": "Boshqa tomondan",
+        "ex": "On the other hand, rest is necessary.",
+        "exUz": "Boshqa tomondan, dam olish ham kerak."
+      },
+      {
+        "id": "m3-9",
+        "en": "What I mean is...",
+        "pron": "vot ay min iz",
+        "uz": "Men demoqchi bo'lganim...",
+        "ex": "What I mean is, keep it simple.",
+        "exUz": "Demoqchi bo'lganim, sodda tuting."
+      },
+      {
+        "id": "m3-10",
+        "en": "I feel much better",
+        "pron": "ay fil mach beter",
+        "uz": "O'zimni ancha yaxshi his qilyapman",
+        "ex": "After exercise, I feel much better.",
+        "exUz": "Mashqdan keyin o'zimni ancha yaxshi his qilaman."
+      },
+      {
+        "id": "m3-11",
+        "en": "It's worth trying",
+        "pron": "its vörs traying",
+        "uz": "Sinab ko'rishga arziydi",
+        "ex": "This method is definitely worth trying.",
+        "exUz": "Bu usulni sinab ko'rishga albatta arziydi."
+      },
+      {
+        "id": "m3-12",
+        "en": "Don't take it personally",
+        "pron": "dont teyk it pörsonali",
+        "uz": "O'zingizga og'ir olmang",
+        "ex": "Don't take feedback personally.",
+        "exUz": "Tanqidni o'zingizga og'ir olmang."
+      }
+    ]
+  },
+  {
+    "month": 4,
+    "level": "B1-",
+    "days": "91–120 kun",
+    "topic": "Sayohat, joylar va yo'nalishlar",
+    "grammar": "Present Perfect (have/has + V3) — hayotiy tajriba",
+    "mission": "Telefon menyusi va asosiy ilovalaringizni to'liq ingliz tiliga o'tkazing. Sayohat haqida 1 daqiqalik hikoya ayting.",
+    "discipline": "Birinchi 100 kunlik marra — har kuni 15 daqiqa kitob o'qishni qoldirmaslik.",
+    "words": [
+      {
+        "id": "m4-1",
+        "en": "Could you show me the way?",
+        "pron": "kud yu shou mi ze vey",
+        "uz": "Yo'lni ko'rsatib bera olasizmi?",
+        "ex": "Excuse me, could you show me the way?",
+        "exUz": "Kechirasiz, yo'lni ko'rsata olasizmi?"
+      },
+      {
+        "id": "m4-2",
+        "en": "How long does it take?",
+        "pron": "hau long daz it teyk",
+        "uz": "Bu qancha vaqt oladi?",
+        "ex": "How long does it take to get there?",
+        "exUz": "U yerga yetib borish qancha vaqt oladi?"
+      },
+      {
+        "id": "m4-3",
+        "en": "I've never been to...",
+        "pron": "ayv never bin tu",
+        "uz": "Men hech qachon ... da bo'lmaganman",
+        "ex": "I've never been to London before.",
+        "exUz": "Men avval Londonda bo'lmaganman."
+      },
+      {
+        "id": "m4-4",
+        "en": "Book in advance",
+        "pron": "buk in edvans",
+        "uz": "Oldindan band qilish",
+        "ex": "It's cheaper to book tickets in advance.",
+        "exUz": "Chiptani oldindan band qilish arzonroq."
+      },
+      {
+        "id": "m4-5",
+        "en": "By the way",
+        "pron": "bay ze vey",
+        "uz": "Aytgancha",
+        "ex": "By the way, where is the nearest station?",
+        "exUz": "Aytgancha, eng yaqin bekat qayerda?"
+      },
+      {
+        "id": "m4-6",
+        "en": "Get lost",
+        "pron": "get lost",
+        "uz": "Adashib qolish",
+        "ex": "Use a map so you don't get lost.",
+        "exUz": "Adashmaslik uchun xaritadan foydalaning."
+      },
+      {
+        "id": "m4-7",
+        "en": "Look around",
+        "pron": "luk eround",
+        "uz": "Atrofni aylanib ko'rish",
+        "ex": "We had time to look around the city.",
+        "exUz": "Shaharni aylanib ko'rishga vaqtimiz bo'ldi."
+      },
+      {
+        "id": "m4-8",
+        "en": "Check in / check out",
+        "pron": "chek in / chek aut",
+        "uz": "Ro'yxatdan o'tish / chiqish",
+        "ex": "What time do we check out?",
+        "exUz": "Soat nechida mehmonxonadan chiqamiz?"
+      },
+      {
+        "id": "m4-9",
+        "en": "Within walking distance",
+        "pron": "vizin voking distans",
+        "uz": "Piyoda borish masofasida",
+        "ex": "The park is within walking distance.",
+        "exUz": "Bog' piyoda boradigan masofada."
+      },
+      {
+        "id": "m4-10",
+        "en": "Have a safe trip",
+        "pron": "hev e seyf trip",
+        "uz": "Oq yo'l / safaringiz bexatar bo'lsin",
+        "ex": "Have a safe trip and text me!",
+        "exUz": "Oq yo'l, menga yozib yuboring!"
+      },
+      {
+        "id": "m4-11",
+        "en": "Experience a new culture",
+        "pron": "ikspiriens e nyu kalcher",
+        "uz": "Yangi madaniyatni his qilish",
+        "ex": "Travel helps you experience a new culture.",
+        "exUz": "Sayohat yangi madaniyatni o'rgatadi."
+      },
+      {
+        "id": "m4-12",
+        "en": "Sounds good to me",
+        "pron": "saundz gud tu mi",
+        "uz": "Menga ma'qul",
+        "ex": "That hotel sounds good to me.",
+        "exUz": "Bu mehmonxona menga ma'qul."
+      }
+    ]
+  },
+  {
+    "month": 5,
+    "level": "B1",
+    "days": "121–150 kun",
+    "topic": "Ish, o'qish va kasbiy o'sish",
+    "grammar": "Shart gaplar (Zero & First Conditional: If + Present, will)",
+    "mission": "Haftasiga 3 marta real suhbatdosh yoki AI bilan o'z sohangiz/kasbingiz mavzusida 10 daqiqa suhbatlashing.",
+    "discipline": "Bitta daromadli ko'nikma (IT, dizayn, marketing, til, tahlil) bo'yicha asosiy kursni davom ettirish.",
+    "words": [
+      {
+        "id": "m5-1",
+        "en": "Learn a new skill",
+        "pron": "lörn e nyu skil",
+        "uz": "Yangi ko'nikma o'rganish",
+        "ex": "I dedicate 45 minutes to learn a new skill.",
+        "exUz": "Yangi ko'nikma o'rganishga 45 daqiqa ajrataman."
+      },
+      {
+        "id": "m5-2",
+        "en": "Meet a deadline",
+        "pron": "mit e dedlayn",
+        "uz": "Muddatida tugatish",
+        "ex": "Good planning helps you meet a deadline.",
+        "exUz": "Yaxshi reja muddatida tugatishga yordam beradi."
+      },
+      {
+        "id": "m5-3",
+        "en": "Gain experience",
+        "pron": "geyn ikspiriens",
+        "uz": "Tajriba orttirish",
+        "ex": "Work on small tasks to gain experience.",
+        "exUz": "Tajriba orttirish uchun kichik vazifalarni bajaring."
+      },
+      {
+        "id": "m5-4",
+        "en": "Take responsibility",
+        "pron": "teyk risponsibiliti",
+        "uz": "Mas'uliyat olish",
+        "ex": "Leaders always take responsibility.",
+        "exUz": "Yetakchilar doim mas'uliyatni oladi."
+      },
+      {
+        "id": "m5-5",
+        "en": "Keep track of...",
+        "pron": "kip trek ov",
+        "uz": "... ni kuzatib borish",
+        "ex": "I keep track of my habits every night.",
+        "exUz": "Har oqshom odatlarimni kuzatib boraman."
+      },
+      {
+        "id": "m5-6",
+        "en": "Work on a project",
+        "pron": "vörk on e projekt",
+        "uz": "Loyiha ustida ishlash",
+        "ex": "I'm working on a portfolio project.",
+        "exUz": "Men portfolio loyihasi ustida ishlayapman."
+      },
+      {
+        "id": "m5-7",
+        "en": "Ask for feedback",
+        "pron": "ask for fidbek",
+        "uz": "Fikr-mulohaza so'rash",
+        "ex": "Ask for feedback to grow faster.",
+        "exUz": "Tezroq o'sish uchun fikr-mulohaza so'rang."
+      },
+      {
+        "id": "m5-8",
+        "en": "Manage your time",
+        "pron": "menij yor taym",
+        "uz": "Vaqtni boshqarish",
+        "ex": "Learn to manage your time wisely.",
+        "exUz": "Vaqtingizni oqilona boshqarishni o'rganing."
+      },
+      {
+        "id": "m5-9",
+        "en": "Stay focused",
+        "pron": "stey foukust",
+        "uz": "Diqqatni jamlash",
+        "ex": "Turn off notifications to stay focused.",
+        "exUz": "Diqqatni jamlash uchun bildirishnomalarni o'chiring."
+      },
+      {
+        "id": "m5-10",
+        "en": "Make a difference",
+        "pron": "meyk e difrens",
+        "uz": "Foyda / o'zgarish keltirish",
+        "ex": "Small daily actions make a big difference.",
+        "exUz": "Kichik kunlik harakatlar katta o'zgarish beradi."
+      },
+      {
+        "id": "m5-11",
+        "en": "Improve my performance",
+        "pron": "impruv may pörformans",
+        "uz": "Natijamni yaxshilash",
+        "ex": "I track mistakes to improve my performance.",
+        "exUz": "Natijamni oshirish uchun xatolarni yozib boraman."
+      },
+      {
+        "id": "m5-12",
+        "en": "Team player",
+        "pron": "tim pleyer",
+        "uz": "Jamoada ishlay oladigan inson",
+        "ex": "I'm a reliable team player.",
+        "exUz": "Men ishonchli jamoa a'zosiman."
+      }
+    ]
+  },
+  {
+    "month": 6,
+    "level": "B1+",
+    "days": "151–180 kun",
+    "topic": "Texnologiya, internet va zamonaviy hayot",
+    "grammar": "Passive Voice (is done, was made) va Bog'lovchilar (although, however)",
+    "mission": "Yarim yillik sarhisob! 2 daqiqa davomida oxirgi 6 oyda qanday o'zgarganingizni ingliz tilida audio qilib yozing.",
+    "discipline": "180-kun sinovi: 1 ta kasbiy kurs yoki mini-loyihani yakunlash.",
+    "words": [
+      {
+        "id": "m6-1",
+        "en": "Stay up to date",
+        "pron": "stey ap tu deyt",
+        "uz": "Yangiliklardan xabardor bo'lish",
+        "ex": "Read English news to stay up to date.",
+        "exUz": "Xabardor bo'lish uchun inglizcha yangilik o'qing."
+      },
+      {
+        "id": "m6-2",
+        "en": "Save a lot of time",
+        "pron": "seyv e lot ov taym",
+        "uz": "Ko'p vaqtni tejash",
+        "ex": "Modern tools save a lot of time.",
+        "exUz": "Zamonaviy vositalar ko'p vaqt tejaydi."
+      },
+      {
+        "id": "m6-3",
+        "en": "Waste time scrolling",
+        "pron": "veyst taym skroling",
+        "uz": "Lenta varaqlab vaqt ketkazish",
+        "ex": "Don't waste time scrolling endlessly.",
+        "exUz": "Cheksiz lenta varaqlab vaqt ketkazmang."
+      },
+      {
+        "id": "m6-4",
+        "en": "Take advantage of...",
+        "pron": "teyk edvantij ov",
+        "uz": "... dan unumli foydalanish",
+        "ex": "Take advantage of free online courses.",
+        "exUz": "Bepul onlayn kurslardan foydalaning."
+      },
+      {
+        "id": "m6-5",
+        "en": "Be careful about...",
+        "pron": "bi kerful ebaut",
+        "uz": "... borasida ehtiyot bo'lish",
+        "ex": "Be careful about sharing private data.",
+        "exUz": "Shaxsiy ma'lumotlarni ulashishda ehtiyot bo'ling."
+      },
+      {
+        "id": "m6-6",
+        "en": "Figure it out",
+        "pron": "figyur it aut",
+        "uz": "Tushunib yetish / yechimini topish",
+        "ex": "Don't worry, we'll figure it out.",
+        "exUz": "Xavotir olmang, yechimini topamiz."
+      },
+      {
+        "id": "m6-7",
+        "en": "User-friendly",
+        "pron": "yuzer frendli",
+        "uz": "Foydalanishga qulay",
+        "ex": "This app is very user-friendly.",
+        "exUz": "Bu ilova foydalanishga juda qulay."
+      },
+      {
+        "id": "m6-8",
+        "en": "Sign up / log in",
+        "pron": "sayn ap / log in",
+        "uz": "Ro'yxatdan o'tish / kirish",
+        "ex": "Sign up to save your progress.",
+        "exUz": "Natijani saqlash uchun ro'yxatdan o'ting."
+      },
+      {
+        "id": "m6-9",
+        "en": "In the long run",
+        "pron": "in ze long ran",
+        "uz": "Uzoq muddatda / kelajakda",
+        "ex": "Good habits pay off in the long run.",
+        "exUz": "Yaxshi odatlar uzoq muddatda samara beradi."
+      },
+      {
+        "id": "m6-10",
+        "en": "Turn out to be...",
+        "pron": "törn aut tu bi",
+        "uz": "... bo'lib chiqish",
+        "ex": "Learning online turned out to be fun.",
+        "exUz": "Onlayn o'rganish qiziqarli bo'lib chiqdi."
+      },
+      {
+        "id": "m6-11",
+        "en": "Keep in touch",
+        "pron": "kip in tach",
+        "uz": "Aloqada bo'lib turish",
+        "ex": "Let's keep in touch after this course.",
+        "exUz": "Kursdan keyin ham aloqada bo'laylik."
+      },
+      {
+        "id": "m6-12",
+        "en": "Break down a task",
+        "pron": "breyk daun e task",
+        "uz": "Vazifani qismlarga bo'lish",
+        "ex": "Break down big tasks into small steps.",
+        "exUz": "Katta vazifalarni kichik qadamlarga bo'ling."
+      }
+    ]
+  },
+  {
+    "month": 7,
+    "level": "B2-",
+    "days": "181–210 kun",
+    "topic": "Muammolarni hal qilish va tahlil",
+    "grammar": "Second Conditional (If + Past, would) — faraziy vaziyatlar",
+    "mission": "Birinchi ingliz tilidagi badiiy yoki shaxsiy rivojlanish kitobini o'qishni boshlang (kuniga 10 bet).",
+    "discipline": "Har kuni 10 daqiqa kundalikni to'liq ingliz tilida yozish.",
+    "words": [
+      {
+        "id": "m7-1",
+        "en": "Get to the bottom of...",
+        "pron": "get tu ze botom ov",
+        "uz": "Muammoning tagiga yetish",
+        "ex": "Let's get to the bottom of this issue.",
+        "exUz": "Keling, bu muammoning tagiga yetaylik."
+      },
+      {
+        "id": "m7-2",
+        "en": "Come up with a solution",
+        "pron": "kam ap viz e solushn",
+        "uz": "Yechim o'ylab topish",
+        "ex": "We need to come up with a solution.",
+        "exUz": "Biz yechim o'ylab topishimiz kerak."
+      },
+      {
+        "id": "m7-3",
+        "en": "Take a step back",
+        "pron": "teyk e step bek",
+        "uz": "Ortga qadam tashlab o'ylash",
+        "ex": "Take a step back and look clearly.",
+        "exUz": "To'xtab, vaziyatga xolisona qarang."
+      },
+      {
+        "id": "m7-4",
+        "en": "Pros and cons",
+        "pron": "proz end konz",
+        "uz": "Yaxshi va yomon tomonlari",
+        "ex": "Let's weigh the pros and cons.",
+        "exUz": "Yaxshi va yomon tomonlarini tortib ko'raylik."
+      },
+      {
+        "id": "m7-5",
+        "en": "If I were you...",
+        "pron": "if ay vör yu",
+        "uz": "Sizning o'rningizda bo'lganimda...",
+        "ex": "If I were you, I'd start today.",
+        "exUz": "Sizning o'rningizda bo'lsam, bugun boshlardim."
+      },
+      {
+        "id": "m7-6",
+        "en": "Deal with stress",
+        "pron": "dil viz stres",
+        "uz": "Stressni yengish",
+        "ex": "Exercise helps me deal with stress.",
+        "exUz": "Mashq qilish stressni yengishga yordam beradi."
+      },
+      {
+        "id": "m7-7",
+        "en": "Trial and error",
+        "pron": "trayal end eror",
+        "uz": "Sinash va xato qilish orqali",
+        "ex": "We learned through trial and error.",
+        "exUz": "Biz sinash va xato qilish orqali o'rgandik."
+      },
+      {
+        "id": "m7-8",
+        "en": "Point out",
+        "pron": "poynt aut",
+        "uz": "Ko'rsatib / ta'kidlab o'tish",
+        "ex": "Thanks for pointing out that mistake.",
+        "exUz": "Bu xatoni ko'rsatganingiz uchun rahmat."
+      },
+      {
+        "id": "m7-9",
+        "en": "Overcome an obstacle",
+        "pron": "overkam en obstikl",
+        "uz": "To'siqni yengib o'tish",
+        "ex": "Patience helps overcome any obstacle.",
+        "exUz": "Sabr har qanday to'siqni yengadi."
+      },
+      {
+        "id": "m7-10",
+        "en": "Prevent a problem",
+        "pron": "privent e problem",
+        "uz": "Muammoning oldini olish",
+        "ex": "Preparation prevents big problems.",
+        "exUz": "Tayyorgarlik katta muammolarning oldini oladi."
+      },
+      {
+        "id": "m7-11",
+        "en": "Look at the big picture",
+        "pron": "luk at ze big pikcher",
+        "uz": "Katta manzarani ko'rish",
+        "ex": "Always look at the big picture.",
+        "exUz": "Doimo katta manzaraga qarang."
+      },
+      {
+        "id": "m7-12",
+        "en": "Make an exception",
+        "pron": "meyk en iksepshn",
+        "uz": "Istisno qilish",
+        "ex": "Don't make exceptions for laziness.",
+        "exUz": "Dangasalikka istisno qilmang."
+      }
+    ]
+  },
+  {
+    "month": 8,
+    "level": "B2",
+    "days": "211–240 kun",
+    "topic": "Biznes, moliya va qat'iyatlilik",
+    "grammar": "Reported Speech (He said that..., She asked if...)",
+    "mission": "Film va seriallarni o'zbekcha emas, inglizcha subtitr bilan ko'rishga to'liq o'ting.",
+    "discipline": "Shaxsiy byudjet yuritish: kunlik daromad va xarajatlarni yozib borish.",
+    "words": [
+      {
+        "id": "m8-1",
+        "en": "Save up for...",
+        "pron": "seyv ap for",
+        "uz": "... uchun pul yig'ish",
+        "ex": "I'm saving up for a better laptop.",
+        "exUz": "Yaxshiroq noutbuk uchun pul yig'yapman."
+      },
+      {
+        "id": "m8-2",
+        "en": "Invest in yourself",
+        "pron": "invest in yorself",
+        "uz": "O'zingizga sarmoya kiritish",
+        "ex": "The best choice is to invest in yourself.",
+        "exUz": "Eng yaxshi tanlov — o'zingizga sarmoya."
+      },
+      {
+        "id": "m8-3",
+        "en": "Cut down on...",
+        "pron": "kat daun on",
+        "uz": "... ni kamaytirish / qisqartirish",
+        "ex": "I need to cut down on junk food.",
+        "exUz": "Zararli ovqatlarni kamaytirishim kerak."
+      },
+      {
+        "id": "m8-4",
+        "en": "Return on investment",
+        "pron": "ritörn on investment",
+        "uz": "Sarmoyadan qaytgan foyda",
+        "ex": "English gives a huge return on investment.",
+        "exUz": "Ingliz tili ulkan foyda keltiradi."
+      },
+      {
+        "id": "m8-5",
+        "en": "Stick to a budget",
+        "pron": "stik tu e bajit",
+        "uz": "Byudjetdan chiqmaslik",
+        "ex": "Plan ahead and stick to a budget.",
+        "exUz": "Oldindan rejalashtiring va byudjetda qoling."
+      },
+      {
+        "id": "m8-6",
+        "en": "Worth every penny",
+        "pron": "vörs evri peni",
+        "uz": "Har bir tiyiniga arziydi",
+        "ex": "That book was worth every penny.",
+        "exUz": "Bu kitob har bir tiyiniga arzidi."
+      },
+      {
+        "id": "m8-7",
+        "en": "Think outside the box",
+        "pron": "tink autsayd ze boks",
+        "uz": "Noan'anaviy fikrlash",
+        "ex": "To grow, think outside the box.",
+        "exUz": "O'sish uchun noan'anaviy fikrlang."
+      },
+      {
+        "id": "m8-8",
+        "en": "Set priorities",
+        "pron": "set prayoritiz",
+        "uz": "Muhimlik darajasini belgilash",
+        "ex": "Successful people set clear priorities.",
+        "exUz": "Muvaffaqiyatli insonlar muhimlarini ajratadi."
+      },
+      {
+        "id": "m8-9",
+        "en": "Long-term thinking",
+        "pron": "long törm tinking",
+        "uz": "Uzoq muddatli fikrlash",
+        "ex": "Long-term thinking changes everything.",
+        "exUz": "Uzoq muddatli fikrlash hamma narsani o'zgartiradi."
+      },
+      {
+        "id": "m8-10",
+        "en": "High demand",
+        "pron": "hay dimand",
+        "uz": "Yuqori talab",
+        "ex": "Tech skills are in high demand.",
+        "exUz": "Texnik ko'nikmalarga talab yuqori."
+      },
+      {
+        "id": "m8-11",
+        "en": "Value your time",
+        "pron": "velyu yor taym",
+        "uz": "Vaqtingizni qadrlash",
+        "ex": "Value your time above money.",
+        "exUz": "Vaqtingizni puldan ustun qo'ying."
+      },
+      {
+        "id": "m8-12",
+        "en": "Run out of...",
+        "pron": "ran aut ov",
+        "uz": "... tugab qolishi",
+        "ex": "Don't let your energy run out.",
+        "exUz": "Quvvatingiz tugab qolishiga yo'l qo'ymang."
+      }
+    ]
+  },
+  {
+    "month": 9,
+    "level": "B2+",
+    "days": "241–270 kun",
+    "topic": "Madaniyat, jamiyat va chuqur suhbat",
+    "grammar": "Relative Clauses (who, which, that, where) — murakkab gaplar",
+    "mission": "Dolzarb mavzu (ta'lim, sport, texnologiya) haqida ingliz tilida 3 daqiqalik dalilli fikr bildiring.",
+    "discipline": "Birinchi ingliz tilidagi kitobni tugatib, uning qisqa xulosasini yozish.",
+    "words": [
+      {
+        "id": "m9-1",
+        "en": "Broaden your horizons",
+        "pron": "broden yor horayznz",
+        "uz": "Dunyoqarashni kengaytirish",
+        "ex": "Reading broadens your horizons.",
+        "exUz": "Kitob o'qish dunyoqarashni kengaytiradi."
+      },
+      {
+        "id": "m9-2",
+        "en": "Common ground",
+        "pron": "komon graund",
+        "uz": "Umumiy nuqta / kelishuv asoslari",
+        "ex": "Try to find common ground first.",
+        "exUz": "Avval umumiy nuqta topishga harakat qiling."
+      },
+      {
+        "id": "m9-3",
+        "en": "Open-minded",
+        "pron": "oupen mayndid",
+        "uz": "Keng fikrli / yangilikka ochiq",
+        "ex": "Stay open-minded when learning.",
+        "exUz": "O'rganishda keng fikrli bo'ling."
+      },
+      {
+        "id": "m9-4",
+        "en": "Put yourself in their shoes",
+        "pron": "put yorself in zer shuz",
+        "uz": "O'zingizni uning o'rniga qo'ying",
+        "ex": "Try to put yourself in their shoes.",
+        "exUz": "O'zingizni ularning o'rniga qo'yib ko'ring."
+      },
+      {
+        "id": "m9-5",
+        "en": "Play an important role",
+        "pron": "pley en important roul",
+        "uz": "Muhim rol o'ynash",
+        "ex": "Habits play an important role in life.",
+        "exUz": "Odatlar hayotda muhim rol o'ynaydi."
+      },
+      {
+        "id": "m9-6",
+        "en": "Keep an eye on...",
+        "pron": "kip en ay on",
+        "uz": "... ga e'tibor qaratish / kuzatish",
+        "ex": "Keep an eye on your daily sleep.",
+        "exUz": "Kunlik uyqungizga e'tibor bering."
+      },
+      {
+        "id": "m9-7",
+        "en": "Speak your mind",
+        "pron": "spik yor maynd",
+        "uz": "Fikringizni ochiq aytish",
+        "ex": "Feel free to speak your mind.",
+        "exUz": "Fikringizni bemalol ochiq ayting."
+      },
+      {
+        "id": "m9-8",
+        "en": "Mutual respect",
+        "pron": "myuchual rispekt",
+        "uz": "O'zaro hurmat",
+        "ex": "Relationships rely on mutual respect.",
+        "exUz": "Munosabatlar o'zaro hurmatga tayanadi."
+      },
+      {
+        "id": "m9-9",
+        "en": "At the same time",
+        "pron": "at ze seym taym",
+        "uz": "Shu bilan birga",
+        "ex": "It's challenging and fun at the same time.",
+        "exUz": "Bu qiyin va shu bilan birga qiziq."
+      },
+      {
+        "id": "m9-10",
+        "en": "Take it for granted",
+        "pron": "teyk it for grantid",
+        "uz": "Boricha / oddiy holday qabul qilish",
+        "ex": "Don't take your health for granted.",
+        "exUz": "Sog'lig'ingizni o'z-o'zidan borday qabul qilmang."
+      },
+      {
+        "id": "m9-11",
+        "en": "Make a lasting impression",
+        "pron": "meyk e lasting impreshn",
+        "uz": "Uzoq esda qoladigan taassurot",
+        "ex": "Kindness makes a lasting impression.",
+        "exUz": "Samimiylik uzoq esda qoladi."
+      },
+      {
+        "id": "m9-12",
+        "en": "Bridge the gap",
+        "pron": "brij ze gep",
+        "uz": "O'rtadagi tafovutni yo'qotish",
+        "ex": "English helps bridge the gap globally.",
+        "exUz": "Ingliz tili xalqlar o'rtasida ko'prik bo'ladi."
+      }
+    ]
+  },
+  {
+    "month": 10,
+    "level": "C1-",
+    "days": "271–300 kun",
+    "topic": "Taqdimot va nutq san'ati",
+    "grammar": "Third Conditional va Aralash shart gaplar + ravon bog'lovchilar",
+    "mission": "O'zingiz bilgan biror mavzuda 5 daqiqalik inglizcha taqdimot (video/audio) yozib, talaffuz va pauzalaringizni tekshiring.",
+    "discipline": "Jismoniy ko'rsatkichlarda yangi shaxsiy rekord qo'yish.",
+    "words": [
+      {
+        "id": "m10-1",
+        "en": "To sum up",
+        "pron": "tu sam ap",
+        "uz": "Xulosa qilib aytganda",
+        "ex": "To sum up, daily action brings fluency.",
+        "exUz": "Xulosa qilib, kunlik harakat ravonlik beradi."
+      },
+      {
+        "id": "m10-2",
+        "en": "Let me highlight...",
+        "pron": "let mi haylayt",
+        "uz": "Ta'kidlab o'tishga ruxsat bering...",
+        "ex": "Let me highlight three key ideas.",
+        "exUz": "Uchta asosiy g'oyani ta'kidlab o'tay."
+      },
+      {
+        "id": "m10-3",
+        "en": "Moving on to...",
+        "pron": "muving on tu",
+        "uz": "... ga o'tadigan bo'lsak",
+        "ex": "Moving on to our next topic.",
+        "exUz": "Keyingi mavzuga o'tadigan bo'lsak."
+      },
+      {
+        "id": "m10-4",
+        "en": "Catch someone's attention",
+        "pron": "kech samvanz etenshn",
+        "uz": "Diqqatini tortish",
+        "ex": "Start with a story to catch attention.",
+        "exUz": "Diqqat tortish uchun hikoyadan boshlang."
+      },
+      {
+        "id": "m10-5",
+        "en": "Get straight to the point",
+        "pron": "get streyt tu ze poynt",
+        "uz": "To'g'ridan-to'g'ri maqsadga o'tish",
+        "ex": "Let's get straight to the point.",
+        "exUz": "Keling, to'g'ri maqsadga o'taylik."
+      },
+      {
+        "id": "m10-6",
+        "en": "Keep the audience engaged",
+        "pron": "kip zi odiens ingeyjd",
+        "uz": "Tinglovchilarni qiziqtirib turish",
+        "ex": "Ask questions to keep them engaged.",
+        "exUz": "Qiziqtirish uchun savollar bering."
+      },
+      {
+        "id": "m10-7",
+        "en": "As a matter of fact",
+        "pron": "az e mater ov fekt",
+        "uz": "Aslini olganda / darhaqiqat",
+        "ex": "As a matter of fact, it worked fast.",
+        "exUz": "Aslini olganda, bu tez ishladi."
+      },
+      {
+        "id": "m10-8",
+        "en": "Bear in mind",
+        "pron": "ber in maynd",
+        "uz": "Yodda tuting / inobatga oling",
+        "ex": "Bear in mind that quality takes time.",
+        "exUz": "Sifat vaqt talab qilishini yodda tuting."
+      },
+      {
+        "id": "m10-9",
+        "en": "Draw a conclusion",
+        "pron": "dro e konklujn",
+        "uz": "Xulosa chiqarish",
+        "ex": "Look at facts before drawing a conclusion.",
+        "exUz": "Xulosadan oldin faktlarga qarang."
+      },
+      {
+        "id": "m10-10",
+        "en": "That brings me to...",
+        "pron": "zet bringz mi tu",
+        "uz": "Bu meni ... ga olib keladi",
+        "ex": "That brings me to my final point.",
+        "exUz": "Bu meni oxirgi fikrimga olib keladi."
+      },
+      {
+        "id": "m10-11",
+        "en": "Speak with confidence",
+        "pron": "spik viz konfidens",
+        "uz": "Ishonch bilan gapirish",
+        "ex": "Breathe slowly and speak with confidence.",
+        "exUz": "Sekin nafas olib, ishonch bilan gapiring."
+      },
+      {
+        "id": "m10-12",
+        "en": "Beyond a doubt",
+        "pron": "biyond e daut",
+        "uz": "Shubhasiz",
+        "ex": "He is beyond a doubt hardworking.",
+        "exUz": "U shubhasiz mehnatkash."
+      }
+    ]
+  },
+  {
+    "month": 11,
+    "level": "C1",
+    "days": "301–330 kun",
+    "topic": "Intervyu, muzokara va professional muhit",
+    "grammar": "Advanced Idioms, Phrasal Verbs va rasmiy/norasmiy uslub farqi",
+    "mission": "AI yoki do'stingiz bilan 15 daqiqalik inglizcha ish suhbati (Mock Interview) o'tkazing.",
+    "discipline": "O'rgangan kasbiy ko'nikmangizni real loyiha, CV yoki daromadga aylantirish bosqichi.",
+    "words": [
+      {
+        "id": "m11-1",
+        "en": "Walk me through...",
+        "pron": "vok mi sru",
+        "uz": "Menga bosqichma-bosqich tushuntiring",
+        "ex": "Walk me through your latest project.",
+        "exUz": "Oxirgi loyihangizni tushuntirib bering."
+      },
+      {
+        "id": "m11-2",
+        "en": "My greatest strength is...",
+        "pron": "may greytest strengs iz",
+        "uz": "Mening eng kuchli tomonim...",
+        "ex": "My greatest strength is consistency.",
+        "exUz": "Eng kuchli tomonim — barqarorlik."
+      },
+      {
+        "id": "m11-3",
+        "en": "Rise to the occasion",
+        "pron": "rayz tu zi okeyjn",
+        "uz": "Mas'uliyatli paytda o'zini ko'rsatish",
+        "ex": "When things got tough, she rose to the occasion.",
+        "exUz": "Qiyin paytda u o'zini ko'rsatdi."
+      },
+      {
+        "id": "m11-4",
+        "en": "Reach a compromise",
+        "pron": "rich e kompromayz",
+        "uz": "Murosaga kelish",
+        "ex": "Both sides reached a compromise.",
+        "exUz": "Ikki tomon murosaga kelishdi."
+      },
+      {
+        "id": "m11-5",
+        "en": "Pull something off",
+        "pron": "pul samting of",
+        "uz": "Qiyin ishni muvaffaqiyatli eplash",
+        "ex": "I knew you could pull it off.",
+        "exUz": "Buni eplay olishingizni bilardim."
+      },
+      {
+        "id": "m11-6",
+        "en": "Go the extra mile",
+        "pron": "gou zi ekstra mayl",
+        "uz": "Kutilganidan ko'proq harakat qilish",
+        "ex": "Always go the extra mile for quality.",
+        "exUz": "Sifat uchun kutilganidan ko'proq harakat qiling."
+      },
+      {
+        "id": "m11-7",
+        "en": "On the same page",
+        "pron": "on ze seym peyj",
+        "uz": "Bir xil tushunchada bo'lish",
+        "ex": "Let's make sure we're on the same page.",
+        "exUz": "Bir xil tushunchada ekanimizga ishonch hosil qilaylik."
+      },
+      {
+        "id": "m11-8",
+        "en": "Fast learner",
+        "pron": "fast lörner",
+        "uz": "Tez o'rganuvchi",
+        "ex": "I'm a fast learner and adapt quickly.",
+        "exUz": "Men tez o'rganaman va tez moslashaman."
+      },
+      {
+        "id": "m11-9",
+        "en": "Attention to detail",
+        "pron": "etenshn tu diteyl",
+        "uz": "Mayda detallarga e'tibor",
+        "ex": "My work requires strong attention to detail.",
+        "exUz": "Ishim detallarga kuchli e'tibor talab qiladi."
+      },
+      {
+        "id": "m11-10",
+        "en": "Take the initiative",
+        "pron": "teyk zi inishiyativ",
+        "uz": "Tashabbus ko'rsatish",
+        "ex": "Don't wait — take the initiative.",
+        "exUz": "Kutmang — tashabbus ko'rsating."
+      },
+      {
+        "id": "m11-11",
+        "en": "Proven track record",
+        "pron": "pruven trek rekord",
+        "uz": "Isbotlangan tajriba va natija",
+        "ex": "I have a proven track record of finishing tasks.",
+        "exUz": "Vazifalarni yakunlash bo'yicha aniq natijam bor."
+      },
+      {
+        "id": "m11-12",
+        "en": "Look forward to hearing",
+        "pron": "luk forvord tu hiring",
+        "uz": "Javobingizni intizorlik bilan kutaman",
+        "ex": "I look forward to hearing from you.",
+        "exUz": "Javobingizni kutib qolaman."
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "level": "C1+",
+    "days": "331–365 kun",
+    "topic": "Erkinlik, ravonlik va yakuniy natija",
+    "grammar": "Tabiiy intonatsiya, nuanslar va barcha o'tilgan mavzularni erkin birlashtirish",
+    "mission": "1-yillik final! 10 daqiqa davomida to'xtamasdan o'z hayotiy sayohatingiz va kelasi yil maqsadlaringiz haqida inglizcha gapiring.",
+    "discipline": "Yangi yillik reja tuzish va o'zingizga bergan va'dani bajarganingizni nishonlash.",
+    "words": [
+      {
+        "id": "m12-1",
+        "en": "Come a long way",
+        "pron": "kam e long vey",
+        "uz": "Katta yo'lni bosib o'tish",
+        "ex": "I've come a long way since day one.",
+        "exUz": "Birinchi kundan beri katta yo'lni bosib o'tdim."
+      },
+      {
+        "id": "m12-2",
+        "en": "Second nature",
+        "pron": "sekond neycher",
+        "uz": "Tabiiy odatga aylanib ketish",
+        "ex": "Speaking English is second nature now.",
+        "exUz": "Inglizcha gapirish endi tabiiy odatim."
+      },
+      {
+        "id": "m12-3",
+        "en": "No pain, no gain",
+        "pron": "nou peyn nou geyn",
+        "uz": "Mehnatsiz natija yo'q",
+        "ex": "Remember, no pain, no gain.",
+        "exUz": "Unutmang, mehnatsiz natija yo'q."
+      },
+      {
+        "id": "m12-4",
+        "en": "Lead by example",
+        "pron": "lid bay igzampl",
+        "uz": "O'rnak bo'lib boshqarish",
+        "ex": "Great people lead by example.",
+        "exUz": "Buyuk insonlar o'rnak bo'ladi."
+      },
+      {
+        "id": "m12-5",
+        "en": "Stay humble, stay hungry",
+        "pron": "stey hambl stey hangri",
+        "uz": "Kamtar bo'l, lekin o'sishdan to'xtama",
+        "ex": "Stay humble, stay hungry for knowledge.",
+        "exUz": "Kamtar bo'ling, ilmga chanqoq qoling."
+      },
+      {
+        "id": "m12-6",
+        "en": "Practice makes permanent",
+        "pron": "prektis meyks pörmanent",
+        "uz": "Takrorlash mahoratni mustahkamlaydi",
+        "ex": "Good practice makes permanent results.",
+        "exUz": "To'g'ri mashq natijani abadiy qiladi."
+      },
+      {
+        "id": "m12-7",
+        "en": "Against all odds",
+        "pron": "egenst ol odz",
+        "uz": "Hamma qiyinchiliklarga qaramay",
+        "ex": "Against all odds, I finished the year.",
+        "exUz": "Barcha qiyinchiliklarga qaramay, yilni tugatdim."
+      },
+      {
+        "id": "m12-8",
+        "en": "Set the bar high",
+        "pron": "set ze bar hay",
+        "uz": "Maqsad darajasini baland qo'yish",
+        "ex": "Set the bar high for next year.",
+        "exUz": "Kelasi yil uchun marrani baland qo'ying."
+      },
+      {
+        "id": "m12-9",
+        "en": "Better late than never",
+        "pron": "beter leyt zen never",
+        "uz": "Hechdan ko'ra kech yaxshi",
+        "ex": "Start today — better late than never.",
+        "exUz": "Bugun boshlang — hechdan ko'ra kech yaxshi."
+      },
+      {
+        "id": "m12-10",
+        "en": "Keep the momentum going",
+        "pron": "kip ze momentum gouing",
+        "uz": "Tezlik va sur'atni yo'qotmaslik",
+        "ex": "Keep the momentum going into year two.",
+        "exUz": "Sur'atni ikkinchi yilga ham olib o'ting."
+      },
+      {
+        "id": "m12-11",
+        "en": "You did it!",
+        "pron": "yu did it",
+        "uz": "Siz buni uddaladingiz!",
+        "ex": "Look back and smile — you did it!",
+        "exUz": "Ortga qarab tabassum qiling — uddaladingiz!"
+      },
+      {
+        "id": "m12-12",
+        "en": "The sky is the limit",
+        "pron": "ze skay iz ze limit",
+        "uz": "Imkoniyatlaringiz cheksiz",
+        "ex": "With English fluency, the sky is the limit.",
+        "exUz": "Ingliz tili bilan imkoniyatlaringiz cheksiz."
+      }
+    ]
+  }
+];
+
+  let state = {
+    checked: {},
+    milestones: {},
+    learnedWords: {},
+    mindsetDone: {},
+    day: 1,
+    streak: 0,
+    filter: 'all',
+    wordMonth: 1,
+    flashMode: false,
+    fcIndex: 0,
+    fcFlipped: false
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state = Object.assign(state, parsed);
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function renderHeaderAndProgress() {
+    const doneCount = HABITS.filter(h => state.checked[h.id]).length;
+    const total = HABITS.length;
+    const pct = Math.round((doneCount / total) * 100);
+    const circ = 2 * Math.PI * 33;
+    const offset = circ - (pct / 100) * circ;
+
+    document.getElementById('progressRing').style.strokeDashoffset = offset.toFixed(2);
+    document.getElementById('progressPct').textContent = pct + '%';
+    document.getElementById('headerSubtitle').textContent = `${state.day}-kun / 365 · Ingliz tili va intizom`;
+    document.getElementById('streakBadge').textContent = `🔥 ${state.streak} kun`;
+    document.getElementById('dayStat').textContent = `${state.day}-kun`;
+
+    const title = document.getElementById('progressTitle');
+    const desc = document.getElementById('progressDesc');
+    if (pct === 100) {
+      title.textContent = "Ajoyib! Hammasi bajarildi";
+      desc.textContent = "Bugungi barcha 10 ta odat yakunlandi. Kunni yakunlashni bosing.";
+    } else if (pct >= 80) {
+      title.textContent = "A'lo natija!";
+      desc.textContent = `${doneCount} / ${total} ta odat bajarildi. Zanjirni muvaffaqiyatli davom ettiryapsiz.`;
+    } else {
+      title.textContent = "Bugungi maqsad";
+      desc.textContent = `${doneCount} / ${total} ta odat bajarildi. Kichik qadamdan boshlang.`;
+    }
+  }
+
+  function renderHabits() {
+    const list = document.getElementById('habitList');
+    const items = state.filter === 'all' ? HABITS : HABITS.filter(h => h.cat === state.filter);
+    list.innerHTML = items.map(h => {
+      const done = !!state.checked[h.id];
+      const tagClass = h.cat === 'eng' ? 'tag-eng' : h.cat === 'body' ? 'tag-body' : 'tag-mind';
+      return `
+        <div class="habit-item ${done ? 'done' : ''}" data-id="${h.id}">
+          <div class="check-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="habit-content">
+            <div class="habit-label">${h.label}</div>
+            <div class="habit-sub">${h.sub}</div>
+            <span class="cat-tag ${tagClass}">${h.catLabel}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderRoadmap() {
+    const wrap = document.getElementById('roadmapList');
+    wrap.innerHTML = ROADMAP.map((p, idx) => `
+      <div class="phase-card ${idx === 0 ? 'open' : ''}" data-phase="${p.id}">
+        <div class="phase-head">
+          <div>
+            <span class="phase-badge">${p.badge}</span>
+            <div class="phase-title">${p.title}</div>
+          </div>
+          <svg class="phase-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="phase-body">
+          <p class="phase-desc">${p.desc}</p>
+          <div class="milestone-list">
+            ${p.milestones.map(m => {
+              const done = !!state.milestones[m.id];
+              return `
+                <div class="milestone-item ${done ? 'done' : ''}" data-ms="${m.id}">
+                  <div class="ms-dot">
+                    ${done ? '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                  </div>
+                  <span>${m.text}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderMindsetYear() {
+    const wrap = document.getElementById('mindsetYearList');
+    if (!wrap) return;
+    const currentM = getCurrentMonthPack().month;
+    let total = 0, doneAll = 0;
+    MINDSET_YEAR.forEach(m => {
+      total += m.tasks.length;
+      doneAll += m.tasks.filter(t => state.mindsetDone[t.id]).length;
+    });
+    const stat = document.getElementById('mindTotalStat');
+    if (stat) stat.textContent = `${doneAll} / ${total}`;
+
+    wrap.innerHTML = MINDSET_YEAR.map(m => {
+      const doneCnt = m.tasks.filter(t => state.mindsetDone[t.id]).length;
+      const isOpen = m.month === currentM;
+      return `
+        <div class="mind-card ${isOpen ? 'open' : ''}" data-mcard="${m.month}">
+          <div class="mind-head">
+            <div>
+              <span class="mind-badge">${m.month}-oy</span>
+              <div class="mind-title">${m.title}</div>
+            </div>
+            <div class="mind-cnt">${doneCnt}/${m.tasks.length}</div>
+          </div>
+          <div class="mind-body">
+            <div class="mind-book">Kitob: ${m.book}</div>
+            <div class="mind-focus">${m.focus}</div>
+            ${m.tasks.map(t => {
+              const done = !!state.mindsetDone[t.id];
+              return `
+                <div class="mind-task ${done ? 'done' : ''}" data-mtask="${t.id}">
+                  <div class="ms-dot">
+                    ${done ? '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                  </div>
+                  <span>${t.text}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderSchedule() {
+    const wrap = document.getElementById('scheduleList');
+    wrap.innerHTML = SCHEDULE.map(s => `
+      <div class="schedule-card">
+        <div>
+          <div class="sch-time">${s.time}</div>
+          <div class="sch-task">${s.task}</div>
+        </div>
+        <div class="sch-dur">${s.dur}</div>
+      </div>
+    `).join('');
+  }
+
+  // Events
+  document.getElementById('habitList').addEventListener('click', e => {
+    const item = e.target.closest('.habit-item');
+    if (!item) return;
+    const id = item.dataset.id;
+    state.checked[id] = !state.checked[id];
+    saveState();
+    renderHabits();
+    renderHeaderAndProgress();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.dataset.filter;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderHabits();
+  });
+
+  document.getElementById('completeDayBtn').addEventListener('click', () => {
+    const doneCount = HABITS.filter(h => state.checked[h.id]).length;
+    if (doneCount < 5) {
+      showToast("Avval kamida 5 ta odatni bajaring!");
+      return;
+    }
+    state.streak += 1;
+    if (state.day < 365) state.day += 1;
+    state.checked = {};
+    saveState();
+    renderHabits();
+    renderHeaderAndProgress();
+    updateMissionBanner();
+    showToast(`Tabriklaymiz! ${state.streak}-kunlik seriya`);
+  });
+
+  document.getElementById('resetTodayBtn').addEventListener('click', () => {
+    state.checked = {};
+    saveState();
+    renderHabits();
+    renderHeaderAndProgress();
+    showToast("Bugungi belgilashlar tozalandi");
+  });
+
+  document.getElementById('roadmapList').addEventListener('click', e => {
+    const ms = e.target.closest('.milestone-item');
+    if (ms) {
+      const id = ms.dataset.ms;
+      state.milestones[id] = !state.milestones[id];
+      saveState();
+      ms.classList.toggle('done', !!state.milestones[id]);
+      const dot = ms.querySelector('.ms-dot');
+      dot.innerHTML = state.milestones[id]
+        ? '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>'
+        : '';
+      return;
+    }
+    const head = e.target.closest('.phase-head');
+    if (head) {
+      head.parentElement.classList.toggle('open');
+    }
+  });
+
+  // Bottom navigation
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
+    });
+  });
+
+  // Install modal
+  const modal = document.getElementById('installModal');
+  document.getElementById('installInfoBtn').addEventListener('click', () => modal.classList.add('open'));
+  document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+  // Timer
+  let timerSeconds = 15 * 60;
+  let timerDefault = 15 * 60;
+  let timerInterval = null;
+
+  function playChime() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 528;
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.8);
+    } catch (e) {}
+  }
+
+  function updateTimerDisplay() {
+    const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+    const s = (timerSeconds % 60).toString().padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    document.getElementById('timerToggleBtn').textContent = "Boshlash";
+  }
+
+  document.getElementById('presetBar').addEventListener('click', e => {
+    const btn = e.target.closest('.preset-btn');
+    if (!btn) return;
+    stopTimer();
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b === btn));
+    timerDefault = parseInt(btn.dataset.min, 10) * 60;
+    timerSeconds = timerDefault;
+    document.getElementById('timerLabel').textContent = btn.dataset.label;
+    updateTimerDisplay();
+  });
+
+  document.getElementById('timerToggleBtn').addEventListener('click', () => {
+    if (timerInterval) {
+      stopTimer();
+      return;
+    }
+    document.getElementById('timerToggleBtn').textContent = "To'xtatish";
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) {
+        timerSeconds -= 1;
+        updateTimerDisplay();
+      } else {
+        stopTimer();
+        playChime();
+        showToast("Vaqt tugadi! Ajoyib mashq");
+      }
+    }, 1000);
+  });
+
+  document.getElementById('timerResetBtn').addEventListener('click', () => {
+    stopTimer();
+    timerSeconds = timerDefault;
+    updateTimerDisplay();
+  });
+
+  function getCurrentMonthPack() {
+    const m = Math.min(12, Math.max(1, Math.ceil(state.day / 30.42)));
+    return YEAR_CURRICULUM[m - 1];
+  }
+
+  function updateMissionBanner() {
+    const pack = getCurrentMonthPack();
+    const week = Math.ceil(state.day / 7);
+    const kicker = document.getElementById('todayMissionKicker');
+    const txt = document.getElementById('todayMissionText');
+    const sub = document.getElementById('headerSubtitle');
+    if (sub) {
+      sub.textContent = `${state.day}-kun / 365 · ${pack.month}-oy (${pack.level}) · ${week}-hafta`;
+    }
+    if (kicker && txt) {
+      kicker.textContent = `${pack.month}-oy (${pack.level}) · ${pack.days}`;
+      txt.textContent = `${pack.topic} (12 ibora + grammatika + vazifa)`;
+    }
+  }
+
+  function renderYearGrid() {
+    const grid = document.getElementById('yearGrid');
+    if (!grid) return;
+    const currentM = getCurrentMonthPack().month;
+    grid.innerHTML = YEAR_CURRICULUM.map(m => {
+      const done = m.words.filter(w => state.learnedWords[w.id]).length;
+      const cls = done === m.words.length ? 'complete' : (m.month === currentM ? 'current' : '');
+      return `
+        <div class="month-tile ${cls}" data-jump-month="${m.month}">
+          <div class="mt-num">${m.month}-oy</div>
+          <div class="mt-lvl">${m.level}</div>
+          <div class="mt-cnt">${done}/${m.words.length} ibora</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function speakEnglish(text) {
+    try {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } else {
+        showToast("Brauzeringizda ovozli o'qish qo'llab-quvvatlanmaydi");
+      }
+    } catch (e) {
+      showToast("Ovozli o'qish ishga tushmadi");
+    }
+  }
+
+  function renderWords() {
+    const pillsWrap = document.getElementById('wordDayPills');
+    pillsWrap.innerHTML = YEAR_CURRICULUM.map(m =>
+      `<button class="day-pill ${m.month === state.wordMonth ? 'active' : ''}" data-wmonth="${m.month}">${m.month}-oy (${m.level})</button>`
+    ).join('');
+
+    const pack = YEAR_CURRICULUM.find(m => m.month === state.wordMonth) || YEAR_CURRICULUM[0];
+    document.getElementById('wpMissionTitle').textContent = `${pack.month}-oy (${pack.days}) · ${pack.topic}`;
+    document.getElementById('wpMissionDesc').textContent = pack.mission;
+    document.getElementById('wpGrammar').textContent = pack.grammar;
+    document.getElementById('wpDiscipline').textContent = pack.discipline;
+
+    const learnedCount = pack.words.filter(w => state.learnedWords[w.id]).length;
+    const totalLearned = YEAR_CURRICULUM.reduce((acc, m) => acc + m.words.filter(w => state.learnedWords[w.id]).length, 0);
+    document.getElementById('wordProgressText').textContent = `${learnedCount}/${pack.words.length} bu oyda · jami ${totalLearned}/144`;
+
+    const listWrap = document.getElementById('wordListWrap');
+    const fcWrap = document.getElementById('flashcardWrap');
+    const toggleBtn = document.getElementById('toggleFlashModeBtn');
+
+    if (state.flashMode) {
+      listWrap.style.display = 'none';
+      fcWrap.style.display = 'block';
+      toggleBtn.textContent = "Ro'yxat rejimi";
+      const w = pack.words[state.fcIndex % pack.words.length];
+      const fcHint = document.getElementById('fcHint');
+      const fcMain = document.getElementById('fcMain');
+      const fcSub = document.getElementById('fcSub');
+      const fcMarkBtn = document.getElementById('fcMarkBtn');
+      if (!state.fcFlipped) {
+        fcHint.textContent = `Inglizcha (${state.fcIndex + 1}/${pack.words.length}) · bosib tarjimasini ko'ring`;
+        fcMain.textContent = w.en;
+        fcSub.textContent = `[ ${w.pron} ]`;
+      } else {
+        fcHint.textContent = `O'zbekcha (${state.fcIndex + 1}/${pack.words.length}) · misol gap bilan`;
+        fcMain.textContent = w.uz;
+        fcSub.textContent = `${w.ex} — ${w.exUz}`;
+      }
+      fcMarkBtn.textContent = state.learnedWords[w.id] ? "✓ Yodlangan (bekor qilish)" : "Yodladim deb belgilash";
+    } else {
+      listWrap.style.display = 'block';
+      fcWrap.style.display = 'none';
+      toggleBtn.textContent = "Flashcard rejimi";
+      document.getElementById('wordList').innerHTML = pack.words.map(w => {
+        const done = !!state.learnedWords[w.id];
+        return `
+          <div class="word-card ${done ? 'learned' : ''}" data-wid="${w.id}">
+            <div class="word-top">
+              <div>
+                <div class="word-en">${w.en}</div>
+                <div class="word-pron">[ ${w.pron} ]</div>
+              </div>
+              <div class="word-actions">
+                <button class="mini-btn" data-speak="${w.en.replace(/"/g, '&quot;')}" title="Talaffuzni eshitish">🔊</button>
+                <button class="mini-btn ${done ? 'active' : ''}" data-learn="${w.id}">${done ? '✓' : 'Yodladim'}</button>
+              </div>
+            </div>
+            <div class="word-uz">${w.uz}</div>
+            <div class="word-ex">
+              ${w.ex}
+              <span>${w.exUz}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    renderYearGrid();
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
+    if (tab === 'words') renderWords();
+    if (tab === 'roadmap') renderYearGrid();
+  }
+
+  document.getElementById('goWordsBtn').addEventListener('click', () => {
+    state.wordMonth = getCurrentMonthPack().month;
+    saveState();
+    switchTab('words');
+  });
+
+  document.getElementById('wordDayPills').addEventListener('click', e => {
+    const btn = e.target.closest('.day-pill');
+    if (!btn) return;
+    state.wordMonth = parseInt(btn.dataset.wmonth, 10);
+    state.fcIndex = 0;
+    state.fcFlipped = false;
+    saveState();
+    renderWords();
+  });
+
+  document.getElementById('toggleFlashModeBtn').addEventListener('click', () => {
+    state.flashMode = !state.flashMode;
+    state.fcFlipped = false;
+    renderWords();
+  });
+
+  document.getElementById('wordList').addEventListener('click', e => {
+    const sp = e.target.closest('[data-speak]');
+    if (sp) {
+      speakEnglish(sp.dataset.speak);
+      return;
+    }
+    const lr = e.target.closest('[data-learn]');
+    if (lr) {
+      const id = lr.dataset.learn;
+      state.learnedWords[id] = !state.learnedWords[id];
+      saveState();
+      renderWords();
+    }
+  });
+
+  document.getElementById('flashcard').addEventListener('click', () => {
+    state.fcFlipped = !state.fcFlipped;
+    renderWords();
+  });
+
+  document.getElementById('fcPrevBtn').addEventListener('click', () => {
+    const pack = YEAR_CURRICULUM.find(m => m.month === state.wordMonth) || YEAR_CURRICULUM[0];
+    state.fcIndex = (state.fcIndex - 1 + pack.words.length) % pack.words.length;
+    state.fcFlipped = false;
+    renderWords();
+  });
+
+  document.getElementById('fcNextBtn').addEventListener('click', () => {
+    const pack = YEAR_CURRICULUM.find(m => m.month === state.wordMonth) || YEAR_CURRICULUM[0];
+    state.fcIndex = (state.fcIndex + 1) % pack.words.length;
+    state.fcFlipped = false;
+    renderWords();
+  });
+
+  document.getElementById('fcSpeakBtn').addEventListener('click', () => {
+    const pack = YEAR_CURRICULUM.find(m => m.month === state.wordMonth) || YEAR_CURRICULUM[0];
+    const w = pack.words[state.fcIndex % pack.words.length];
+    speakEnglish(w.en);
+  });
+
+  document.getElementById('fcMarkBtn').addEventListener('click', () => {
+    const pack = YEAR_CURRICULUM.find(m => m.month === state.wordMonth) || YEAR_CURRICULUM[0];
+    const w = pack.words[state.fcIndex % pack.words.length];
+    state.learnedWords[w.id] = !state.learnedWords[w.id];
+    saveState();
+    renderWords();
+  });
+
+  // Init
+  loadState();
+  renderHeaderAndProgress();
+  updateMissionBanner();
+  renderHabits();
+  renderWords();
+  document.getElementById('yearGrid').addEventListener('click', e => {
+    const tile = e.target.closest('[data-jump-month]');
+    if (!tile) return;
+    state.wordMonth = parseInt(tile.dataset.jumpMonth, 10);
+    state.fcIndex = 0;
+    state.fcFlipped = false;
+    saveState();
+    switchTab('words');
+  });
+
+  document.getElementById('intizomSwitch').addEventListener('click', e => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    document.querySelectorAll('#intizomSwitch .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+    const sub = btn.dataset.sub;
+    document.getElementById('mindsetPanel').style.display = sub === 'mindset' ? 'block' : 'none';
+    document.getElementById('dailyPanel').style.display = sub === 'daily' ? 'block' : 'none';
+  });
+
+  document.getElementById('mindsetYearList').addEventListener('click', e => {
+    const task = e.target.closest('[data-mtask]');
+    if (task) {
+      const id = task.dataset.mtask;
+      state.mindsetDone[id] = !state.mindsetDone[id];
+      saveState();
+      task.classList.toggle('done', !!state.mindsetDone[id]);
+      const dot = task.querySelector('.ms-dot');
+      dot.innerHTML = state.mindsetDone[id]
+        ? '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>'
+        : '';
+      // Update counts without collapsing open cards
+      const card = task.closest('.mind-card');
+      const mNum = parseInt(card.dataset.mcard, 10);
+      const mObj = MINDSET_YEAR.find(x => x.month === mNum);
+      if (mObj) {
+        const dc = mObj.tasks.filter(t => state.mindsetDone[t.id]).length;
+        card.querySelector('.mind-cnt').textContent = `${dc}/${mObj.tasks.length}`;
+      }
+      let total = 0, doneAll = 0;
+      MINDSET_YEAR.forEach(m => {
+        total += m.tasks.length;
+        doneAll += m.tasks.filter(t => state.mindsetDone[t.id]).length;
+      });
+      document.getElementById('mindTotalStat').textContent = `${doneAll} / ${total}`;
+      return;
+    }
+    const head = e.target.closest('.mind-head');
+    if (head) {
+      head.parentElement.classList.toggle('open');
+    }
+  });
+
+  renderRoadmap();
+  renderYearGrid();
+  renderMindsetYear();
+  renderSchedule();
+  updateTimerDisplay();
+})();
+</script>
+</body>
+</html>
