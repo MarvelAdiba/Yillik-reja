@@ -18,8 +18,20 @@ jobs:
           [ -f yillik_dastur.html ] && cp yillik_dastur.html app/src/main/assets/index.html
           [ -f MainActivity.kt ] && cp MainActivity.kt app/src/main/java/uz/yillik/osish/MainActivity.kt
           [ -f AndroidManifest.xml ] && cp AndroidManifest.xml app/src/main/AndroidManifest.xml
-          [ -f strings.xml ] && cp strings.xml app/src/main/res/values/strings.xml
-          [ -f themes.xml ] && cp themes.xml app/src/main/res/values/themes.xml
+          cat << 'EOF' > app/src/main/res/values/strings.xml
+          <resources>
+              <string name="app_name">1 Yillik Osish</string>
+          </resources>
+          EOF
+          cat << 'EOF' > app/src/main/res/values/themes.xml
+          <resources>
+              <style name="Theme.YillikOsish" parent="Theme.AppCompat.DayNight.NoActionBar">
+                  <item name="android:statusBarColor">#0f172a</item>
+                  <item name="android:navigationBarColor">#0f172a</item>
+                  <item name="android:windowBackground">#0f172a</item>
+              </style>
+          </resources>
+          EOF
           cat << 'EOF' > settings.gradle.kts
           pluginManagement {
               repositories {
